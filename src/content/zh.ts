@@ -65,40 +65,46 @@ export const zh: Dictionary = {
     servicesCta: "查看全部业务",
     serviceCards: [
       {
-        title: "供应链管理",
-        lines: ["供应链管理"],
-        image: "/template/service-1-390x250.jpg",
+        // R1C1 — was R2C2 (ship); title 海运货代服务
+        title: "海运货代服务",
+        lines: ["海运货代服务"],
+        image: "/template/service-5-390x250.jpg",
+        href: "services#steel",
+      },
+      {
+        // R1C2 — 空运（图1 service1.png）
+        title: "空运货代服务",
+        lines: ["空运货代服务"],
+        image: "/images/services/service1.png",
         href: "services",
       },
       {
-        title: "运输与配送服务",
-        lines: ["运输与配送服务"],
-        image: "/template/service-2-390x250.jpg",
-        href: "services#vehicle",
-      },
-      {
-        title: "温控物流服务",
-        lines: ["温控物流服务"],
+        // R1C3
+        title: "货物装卸",
+        lines: ["货物装卸"],
         image: "/template/service-3-390x250.jpg",
         href: "services",
       },
       {
-        title: "海运货代服务",
-        lines: ["海运货代服务"],
-        image: "/template/service-4-390x250.jpg",
-        href: "services#steel",
-      },
-      {
-        title: "报关经纪服务",
-        lines: ["报关经纪服务"],
-        image: "/template/service-5-390x250.jpg",
+        // R2C1 — 占位，待换图
+        title: "占位符",
+        lines: ["占位符"],
+        image: "/template/service-1-390x250.jpg",
         href: "services",
       },
       {
-        title: "综合仓储管理",
-        lines: ["综合仓储管理"],
+        // R2C2 — 占位，待换图
+        title: "占位符",
+        lines: ["占位符"],
+        image: "/template/service-4-390x250.jpg",
+        href: "services",
+      },
+      {
+        // R2C3
+        title: "报关清关服务",
+        lines: ["报关清关服务"],
         image: "/template/service-6-390x250.jpg",
-        href: "services#project",
+        href: "services",
       },
     ],
     aboutTitle: "关于艾瑞斯航运",

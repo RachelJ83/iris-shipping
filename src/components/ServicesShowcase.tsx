@@ -22,9 +22,9 @@ export function ServicesShowcase({ title, cards, ctaLabel, ctaHref }: Props) {
         <h2 className="section-title text-center">{title}</h2>
 
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {cards.map((card) => (
+          {cards.map((card, index) => (
             <Link
-              key={card.image + card.title}
+              key={`${index}-${card.title}`}
               href={card.href}
               className="service-box-classic group w-full max-w-none"
             >
