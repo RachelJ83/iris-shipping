@@ -44,8 +44,7 @@ export default async function HomePage({
             <AboutCollage
               mainSrc="/template/index-1-490x367.jpg"
               topSrc="/images/about2.jpg"
-              // Linux/Vercel is case-sensitive; keep lowercase path + file
-              bottomSrc="/images/about1.jpg"
+              bottomSrc="/images/about-collage-side.jpg"
             />
           </div>
         </div>
