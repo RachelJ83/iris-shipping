@@ -1,26 +1,269 @@
 @import "tailwindcss";
 
 :root {
+  /* ULogix palette */
+  --ulogix-red: #d62536;
+  --ulogix-deep: #0b1b2b;
+  --ulogix-ink: #0b1b2b;
+  --ulogix-muted: #6b7280;
+  --ulogix-gray: #f3f4f6;
+  /* Hero CTA — 呼应船体红漆 */
+  --hero-cta: #e30613;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0b1b2b;
+
+  /* keep aliases used in older pages */
+  --iris-navy: #0b1b2b;
+  --iris-navy-deep: #071018;
+  --iris-orange: #d62536;
+  --iris-sea: #d62536;
+  --iris-mist: #f3f4f6;
+  --iris-steel: #6b7280;
+  --iris-ink: #0b1b2b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), "Noto Sans SC", system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--ulogix-red) 35%, white);
+}
+
+.section-pad {
+  @apply px-4 py-14 md:px-6 md:py-20;
+}
+
+.section-title {
+  font-family: var(--font-display), "Noto Sans SC", sans-serif;
+  @apply text-3xl font-bold uppercase tracking-tight text-[var(--ulogix-deep)] md:text-4xl;
+}
+
+/* ULogix counter stack: Big Shoulders Text + Roboto Condensed */
+.box-counter-main {
+  font-family: var(--font-counter), var(--font-display), sans-serif;
+}
+
+.box-counter-title {
+  font-family: var(--font-condensed), var(--font-body), "Noto Sans SC", sans-serif;
+}
+
+/* Hide Safari/Chrome built-in center play overlay (was ghosting our custom button) */
+.iris-intro-video::-webkit-media-controls-start-playback-button,
+.iris-intro-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ULogix .service-box-classic — dimmed image + caption fade-in on hover */
+.service-box-classic {
+  position: relative;
+  display: block;
+  width: 100%;
+  background-color: #0b1b2b;
+}
+
+.service-box-classic__img {
+  opacity: 0.55;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.service-box-classic__caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  max-width: 98%;
+  transform: translate(-50%, -50%);
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+@media (min-width: 1024px) {
+  .service-box-classic__caption {
+    opacity: 0;
+  }
+
+  .service-box-classic:hover .service-box-classic__caption {
+    opacity: 1;
+  }
+}
+
+.service-box-classic__title {
+  display: inline-block;
+  text-align: center;
+  color: #fff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-family: var(--font-counter), var(--font-display), "Noto Sans SC", sans-serif;
+  font-size: 18px;
+  line-height: 1.25;
+  transition: text-decoration 0.3s ease-in-out;
+}
+
+@media (min-width: 1200px) {
+  .service-box-classic__title {
+    font-size: 22px;
+  }
+}
+
+.service-box-classic:hover .service-box-classic__title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.section-lead {
+  @apply mt-3 max-w-2xl text-base leading-relaxed text-[var(--ulogix-muted)] md:text-lg;
+}
+
+/* About collage — template-like tall float stack */
+.about-us-media-box {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+@media (min-width: 1280px) {
+  .about-us-media-box {
+    padding-top: 140px;
+    padding-bottom: 72px;
+  }
+}
+
+.about-collage-item {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease,
+    box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.about-collage-item:hover {
+  transform: scale(1.03);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+/* Soft transparent crossfade — opacity only, layers never remount */
+.hero-bg {
+  backface-visibility: hidden;
+  will-change: opacity;
+}
+
+/* Slow zoom; do not remove this class until the slide has faded out */
+.hero-ken {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.hero-ken-active {
+  animation: hero-kenburns 8s linear forwards;
+}
+
+/* Copy: slower left-in */
+@keyframes hero-stagger-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-18%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger {
+  animation: hero-stagger-in 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stagger-1 {
+  animation-delay: 0.2s;
+}
+.hero-stagger-2 {
+  animation-delay: 0.45s;
+}
+.hero-stagger-3 {
+  animation-delay: 0.7s;
+}
+.hero-stagger-4 {
+  animation-delay: 0.95s;
+}
+
+/* Hero prev/next — white arrow only; pale red circle on hover */
+.hero-nav-btn {
+  top: 50%;
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: transparent;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+  transition: background 0.2s ease;
+}
+
+.hero-nav-btn:hover {
+  background: rgba(227, 6, 19, 0.4);
+}
+
+.hero-nav-btn svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Header “获取报价”: icon → circle, label → red (ULogix .request:hover) */
+.header-quote:hover {
+  color: var(--ulogix-red);
+}
+
+.header-quote:hover .header-quote-icon {
+  border-radius: 50%;
+}
+
+/* Hero “了解更多”: white bg + red text on dark hero (ULogix .context-dark .btn-primary:hover) */
+.hero-cta-btn {
+  background: var(--hero-cta);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(227, 6, 19, 0.35);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hero-cta-btn:hover {
+  background: #fff;
+  color: var(--ulogix-red);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
 }
