@@ -1,4 +1,5 @@
 import type { Dictionary } from "./types";
+import { faqZh } from "./faq.zh";
 
 export const zh: Dictionary = {
   meta: {
@@ -16,6 +17,7 @@ export const zh: Dictionary = {
     { href: "about", label: "关于我们" },
     { href: "services", label: "业务服务" },
     { href: "fleet", label: "自有船队" },
+    { href: "faq", label: "常见问题" },
     { href: "contact", label: "联系我们" },
   ],
   topbar: {
@@ -38,7 +40,7 @@ export const zh: Dictionary = {
       {
         src: "/images/hero1-v2.png",
         alt: "黄昏晚霞货轮",
-        title: "化不可能，为平坦途",
+        title: "千钧易举，一路坦途",
         subtitle:
           "您值得信赖的全球重件设备、大件散货与高难度工程项目海运合作伙伴。",
         tags: ["极限承载能力", "100% 货物安全保障", "定制化重件吊装方案"],
@@ -52,7 +54,7 @@ export const zh: Dictionary = {
         tags: ["全球航线网络", "精准船舶调度", "端到端港口履约"],
       },
       {
-        src: "/images/hero3-v3.jpg",
+        src: "/images/hero3-v4.jpg",
         alt: "货轮与飞机投影·海空联运",
         title: "连接世界，共筑未来",
         subtitle:
@@ -61,50 +63,44 @@ export const zh: Dictionary = {
       },
     ],
     servicesTitle: "全球物流服务",
-    servicesSubtitle: "钢材、吨袋、车辆、新能源车与工程项目运输。",
+    servicesSubtitle: "散杂船、滚装船、散货租船、特种柜、空运与国际供应链一站式服务。",
     servicesCta: "查看全部业务",
     serviceCards: [
       {
-        // R1C1 — was R2C2 (ship); title 海运货代服务
-        title: "海运货代服务",
-        lines: ["海运货代服务"],
-        image: "/template/service-5-390x250.jpg",
-        href: "services#steel",
+        title: "散杂船",
+        lines: ["散杂船"],
+        image: "/images/services/service-break-bulk.jpg",
+        href: "services#break-bulk",
       },
       {
-        // R1C2 — 空运（图1 service1.png）
-        title: "空运货代服务",
-        lines: ["空运货代服务"],
-        image: "/images/services/service1.png",
-        href: "services",
+        title: "滚装船",
+        lines: ["滚装船"],
+        image: "/images/services/service-roro.jpg",
+        href: "services#roro",
       },
       {
-        // R1C3
-        title: "货物装卸",
-        lines: ["货物装卸"],
-        image: "/template/service-3-390x250.jpg",
-        href: "services",
+        title: "散货租船",
+        lines: ["散货租船"],
+        image: "/images/services/service-bulk-chartering.jpg",
+        href: "services#bulk-chartering",
       },
       {
-        // R2C1 — 占位，待换图
-        title: "占位符",
-        lines: ["占位符"],
-        image: "/template/service-1-390x250.jpg",
-        href: "services",
+        title: "特种柜",
+        lines: ["特种柜"],
+        image: "/images/services/service-oog.jpg",
+        href: "services#oog",
       },
       {
-        // R2C2 — 占位，待换图
-        title: "占位符",
-        lines: ["占位符"],
-        image: "/template/service-4-390x250.jpg",
-        href: "services",
+        title: "空运",
+        lines: ["空运"],
+        image: "/images/services/service-air-freight.jpg",
+        href: "services#air-freight",
       },
       {
-        // R2C3
-        title: "报关清关服务",
-        lines: ["报关清关服务"],
-        image: "/template/service-6-390x250.jpg",
-        href: "services",
+        title: "国际供应链",
+        lines: ["国际供应链"],
+        image: "/images/services/service-supply-chain.jpg",
+        href: "services#supply-chain",
       },
     ],
     aboutTitle: "关于艾瑞斯航运",
@@ -136,59 +132,175 @@ export const zh: Dictionary = {
   },
   about: {
     title: "关于我们",
-    intro:
-      "艾瑞斯航运成立于2015年，历经十余年稳定发展与多领域的深耕布局，现已是核心业务与新兴板块多向赋能、同步增长的综合性航运企业。",
-    coreTitle: "核心业务",
-    coreBody: "中国至中南美、加勒比、非洲、东南亚等航线的散杂船运输。",
-    corePoints: [
-      "南美西和西非散杂船，最大优势是南美西；Pacific Basin 直接订舱口",
-      "南方至东南亚的航次租船",
-      "深圳 OOG 特种柜欧地有优势",
+    intro: "通达远洋，承载全球大宗与重型物流使命",
+    heroImage: "",
+    stats: [
+      { value: "10+", label: "年行业经验" },
+      { value: "135,000+", label: "DWT 运力规模" },
+      { value: "NVOCC", label: "交通部核准资质" },
+      { value: "4", label: "核心贸易航线" },
     ],
-    emergingTitle: "新兴板块",
-    emergingBody:
-      "投资运营船舶 2 艘：1 艘 Supramax 53,378 DWT，1 艘 Kamsarmax 82,612 DWT。",
-    emergingPoints: [
-      "中国至东南亚的散货租船运输",
-      "东南亚至中国、中东的散货租船运输",
+    cargoTypes: [
+      { id: "machinery", label: "工程机械" },
+      { id: "project", label: "项目大件" },
+      { id: "steel", label: "钢材产品" },
+      { id: "nev", label: "新能源汽车" },
     ],
-    moreTitle: "了解更多",
-    moreBody:
-      "国际散货租船运输是我们近年开始涉足，且在未来我们重点发展的业务板块，目前我们已在中国至东南亚、东南亚至中国/中东等航线稳定开展业务，货物涵盖了菜粕、化肥、焦炭、钢坯等。",
+    fleetVessels: [
+      { dwt: "53,378 DWT", name: "Supramax" },
+      { dwt: "82,612 DWT", name: "Kamsarmax" },
+    ],
+    supplyLinks: [
+      { id: "ocean", label: "海运" },
+      { id: "air", label: "空运" },
+      { id: "warehouse", label: "仓储" },
+      { id: "customs", label: "报关" },
+      { id: "truck", label: "陆运" },
+      { id: "lastmile", label: "末端配送" },
+    ],
+    sections: [
+      {
+        index: "01",
+        titleZh: "品牌概述",
+        titleEn: "OUR STORY",
+        headlineZh: "立足全球，打造一站式综合航运",
+        headlineEn:
+          "Empowering Global Logistics with Comprehensive Maritime & Supply Chain Solutions",
+        bodyZh:
+          "艾瑞斯航运（IRIS SHIPPING）成立十余年来，始终深耕全球航运与物流领域。我们以强劲的资产实力与灵活的运力资源为支撑，已发展成为集大宗散杂货运输、集装箱特种柜、国际租船运营及全链条供应链管理于一体的综合性航运企业。我们不仅连接港口，更通过专业的物流节点协同，为客户的全球贸易保驾护航。",
+        bodyEn:
+          "For over a decade, IRIS SHIPPING has been deeply rooted in global shipping and logistics. Backed by strong assets and flexible fleet capacity, we have evolved into a comprehensive shipping enterprise integrating breakbulk transport, containerized OOG cargo, international chartering operations, and end-to-end supply chain management. We do more than connect ports—we safeguard global trade through precision-driven logistics execution.",
+      },
+      {
+        index: "02",
+        titleZh: "核心优势",
+        titleEn: "CORE CAPABILITIES",
+        headlineZh: "精通大件与特种运输，深耕核心航线",
+        headlineEn: "Dominating Strategic Routes with Specialized Cargo Expertise",
+        bodyZh:
+          "我们长期专注于中国至中南美、加勒比、非洲及东南亚等核心航线的散杂船运输。凭借在南美西航线（Pacific Basin 直接订舱窗口）与深圳 OOG 特种柜（欧地航线）的绝对资源优势，我们能为重点货类提供定制装载与全程保障方案。",
+        bodyEn:
+          "We specialize in breakbulk shipping from China to Central & South America, the Caribbean, Africa, and Southeast Asia. Leveraging West Coast South America resources and Shenzhen OOG capabilities for Europe/Mediterranean, we deliver tailored stowage and end-to-end assurance for key cargo types.",
+      },
+      {
+        index: "03",
+        titleZh: "自持运力",
+        titleEn: "FLEET & OPERATIONS",
+        headlineZh: "双重赋能，保障航线稳定性",
+        headlineEn:
+          "Asset-Backed Stability & Dynamic Global Chartering Operations",
+        bodyZh:
+          "为提升航线稳定性与控力，公司投资运营两艘重型大宗散货船。结合自持运力与动态租船（OP），我们在中国 ↔ 东南亚、东南亚 ↔ 中东等大宗散货航线上实现了高频、稳定运行，业务涵盖菜粕、化肥、焦炭及钢坯等大宗物资，为全球客户提供极具竞争力的承运保障。",
+        bodyEn:
+          "To ensure route stability and operational control, IRIS SHIPPING owns and operates two heavy bulk carriers. Integrating owned assets with flexible chartering, we maintain active bulk operations across China–Southeast Asia and Southeast Asia–Middle East trade lanes, efficiently handling agricultural products, fertilizers, coke, and steel billets.",
+      },
+      {
+        index: "04",
+        titleZh: "全链服务",
+        titleEn: "GLOBAL NETWORK",
+        headlineZh: "端到端协同，助力客户降本增效",
+        headlineEn: "End-to-End Synergy for Cost-Efficient Global Trade",
+        bodyZh:
+          "依托多元化的业务矩阵，我们全面整合全链条资源。从货物起运到最终交付，实现全程可视与多节点协同，为不同行业客户定制最具性价比的供应链方案，简化跨境贸易流程，真正践行“服务提升品质，专业造就价值”。",
+        bodyEn:
+          'Integrating multimodal resources into one matrix, we craft end-to-end customized supply chain solutions. From origin to destination, we ensure complete visibility and cross-node synergy, optimizing costs and simplifying cross-border trade under our core commitment: "Service Improves Quality, Professional Creates Value."',
+      },
+    ],
   },
   services: {
     title: "业务服务",
-    subtitle: "专业散杂与项目运输能力，服务钢厂、化工、车企与工程建设企业。",
+    subtitle:
+      "覆盖散杂船、滚装船、散货租船、特种柜、空运与国际供应链，为跨境贸易提供可靠、灵活的一站式物流方案。",
     blocks: [
       {
-        id: "steel",
-        title: "钢材货物运输",
-        body: "涵盖卷钢、钢板、盘圆、钢管、工角槽钢等各类钢材，我们与国内外钢厂/贸易商保持着密切的合作。",
-        images: ["/images/Pic1.jpg", "/images/Pic2.jpg"],
+        id: "break-bulk",
+        title: "散杂船",
+        body: "艾瑞斯专注无包装、不规则及非标大件货物的远洋散杂运输。无论是钢材、吨袋货物、钢结构，还是重大件与裸装杂货，我们都能根据货物特性匹配船型与装载方案，保障跨境运输安全、可控、可追溯。核心航线重点覆盖南美与非洲区域，并以高度适配的操作能力服务各类非标项目需求。",
+        highlights: [
+          "钢材、吨袋、钢结构、重大件及裸装杂货",
+          "适配无包装、不规则与超限非标货物",
+          "重点航线：南美、非洲",
+          "定制装载、绑扎与港口操作方案",
+        ],
+        images: [
+          "/images/services/detail-break-bulk-1.jpg",
+          "/images/services/detail-break-bulk-2.jpg",
+        ],
       },
       {
-        id: "jumbo-bag",
-        title: "吨袋货物运输",
-        body: "包括元明粉、纯碱、各类化肥等货物，我们一直保持与各大化工企业、贸易商密切的业务合作。",
-        images: ["/images/Pic3.png", "/images/Pic4.png"],
+        id: "roro",
+        title: "滚装船",
+        body: "我们提供面向车辆、工程机械、履带式设备等可自行滚动装卸货物的滚装运输服务。依托成熟滚装航线与操作经验，实现高效装卸与全程稳妥运输，兼顾时效稳定性与货物安全性，适合整车与工程装备的跨境调拨。",
+        highlights: [
+          "车辆、工程机械、履带式设备等滚装货类",
+          "成熟滚装航线资源与专业操作团队",
+          "高效装卸，全程稳妥运输",
+          "时效稳定、安全性高",
+        ],
+        images: [
+          "/images/services/detail-roro-1.jpg",
+          "/images/services/detail-roro-2.jpg",
+        ],
       },
       {
-        id: "vehicle",
-        title: "车辆货物运输",
-        body: "随着近年中国对海外工程项目的承包与投资，加上中国车企的技术改革与创新发展，国产的工程车辆、机械设备出口需求不断扩大，我们也在承运各类车辆的过程中不断积累了丰富的经验。",
-        images: ["/images/Pic5.png", "/images/Pic6.jpg", "/images/Pic7.png"],
+        id: "bulk-chartering",
+        title: "散货租船",
+        body: "依托自有船舶与优质船东资源，我们为客户提供灵活的整船租赁与航次租船服务，覆盖矿石、建材、粮食等干散货运输场景。通过精准匹配货量、船期与航程，帮助客户更高效地控制物流成本，提升履约确定性。",
+        highlights: [
+          "自有运力 + 优质船东资源双重保障",
+          "定制化整船 / 航次租船方案",
+          "适配矿石、建材、粮食等大宗干散货",
+          "货量与航程灵活匹配，助力成本控制",
+        ],
+        images: [
+          "/images/services/detail-bulk-chartering-1.jpg",
+          "/images/services/detail-bulk-chartering-2.jpg",
+        ],
       },
       {
-        id: "nev",
-        title: "新能源车辆运输",
-        body: "在全球减碳大背景下，新能源车的出口也是势不可挡，我们也承运了包括比亚迪在内的全球知名品牌的纯电动车辆。",
-        images: ["/images/Pic8.png", "/images/Pic9.png"],
+        id: "oog",
+        title: "特种柜",
+        body: "我们专业操作超宽、超高、超长、超重等超限特种集装箱货物运输，覆盖加固绑扎、陆运衔接、路线规划与清关配套等全流程服务，帮助客户解决各类特种非标货物在海运环节的复杂难题。",
+        highlights: [
+          "超宽 / 超高 / 超长 / 超重特种柜货物",
+          "专业加固绑扎与运输方案设计",
+          "陆运衔接、路线规划与清关配套",
+          "一站式解决特种非标货海运难题",
+        ],
+        images: [
+          "/images/services/detail-oog-1-v2.jpg",
+          "/images/services/detail-oog-2.jpg",
+        ],
       },
       {
-        id: "project",
-        title: "工程项目运输",
-        body: "我们与各大工程建设企业、工程项目承包商、大件设备贸易商都保持着密切的合作，在项目物流、工厂搬迁的运输领域提供专业的运输服务。",
-        images: ["/images/Pic10.png"],
+        id: "air-freight",
+        title: "空运",
+        body: "我们提供美国专线及一站式国际空运服务，覆盖普货与特种货品的跨境空运代理。通过对接主流航空公司与稳定渠道资源，保障时效快捷、操作可控，满足紧急跨境物流与高时效交付需求。",
+        highlights: [
+          "美国专线及国际空运代理",
+          "覆盖普货与特种货品",
+          "对接主流航司，渠道稳定",
+          "时效快捷，适配紧急跨境需求",
+        ],
+        images: [
+          "/images/services/detail-air-freight-2.jpg",
+          "/images/services/detail-air-freight-1.jpg",
+        ],
+      },
+      {
+        id: "supply-chain",
+        title: "国际供应链",
+        body: "我们整合海运、空运、仓储、报关、陆运与末端配送等全链条资源，打造一站式定制化国际供应链解决方案。从起运到交付实现全流程可视与协同管控，帮助客户降低综合成本、提升效率，并简化跨境贸易操作流程。",
+        highlights: [
+          "海运 / 空运 / 仓储 / 报关 / 陆运 / 配送一体化",
+          "端到端全流程管控与节点协同",
+          "按行业与货型定制供应链方案",
+          "降本增效，简化跨境贸易流程",
+        ],
+        images: [
+          "/images/services/detail-supply-chain-2.jpg",
+          "/images/services/detail-supply-chain-1.jpg",
+        ],
       },
     ],
   },
@@ -229,6 +341,68 @@ export const zh: Dictionary = {
     partnersLabel: "合作伙伴",
     partners: ["PACIFIC BASIN", "COSCO", "TOPSHEEN"],
   },
+  quote: {
+    title: "获取报价",
+    subtitle: "填写货物与航线信息，我们的团队将尽快与您联系。",
+    sections: {
+      contact: "联系信息",
+      cargo: "货物与航线",
+      schedule: "时间与备注",
+    },
+    fields: {
+      company: "公司名称",
+      pic: "联系人",
+      phone: "联系电话",
+      email: "电子邮箱",
+      cargo: "货物名称",
+      quantity: "货物数量",
+      weight: "总重 (吨)",
+      volume: "总体积 (CBM)",
+      pol: "起运港",
+      pod: "目的港",
+      ldTerm: "装卸条款",
+      readyDate: "预计货好时间",
+      remarks: "特殊要求 / 备注",
+      attachments: "附件上传",
+      captcha: "验证码",
+    },
+    placeholders: {
+      cargo: "例如：变压器、锅炉",
+      quantity: "件数或台数",
+      weight: "例如：125.5",
+      volume: "例如：350.0",
+      port: "城市或港口",
+      remarks: "例如：超限尺寸、吊装要求、危险品等",
+      phone: "手机号码",
+      captcha: "请输入右侧验证码",
+    },
+    ldOptions: [
+      { value: "FILO", label: "FILO（船方负责卸货）" },
+      { value: "LIFO", label: "LIFO（船方负责装货）" },
+      { value: "FIO", label: "FIO（装卸均由货方负责）" },
+      { value: "FLT", label: "FLT（全班轮条款，船方负责装卸）" },
+      { value: "Other", label: "其他（请在备注说明）" },
+    ],
+    attachmentsHint: "建议上传装箱单、货物照片或技术图纸，便于更准确报价。",
+    attachmentsTypes: "支持 PDF / JPG / PNG / DOC，单文件不超过 10MB",
+    attachmentsButton: "📎 上传附件",
+    attachmentsRemove: "移除",
+    emailInvalid: "邮箱格式无效，请使用如 name@company.com 的地址",
+    phonePrefix: "+86",
+    captchaInvalid: "验证码不正确，请重试",
+    captchaRefresh: "换一张",
+    privacy:
+      "隐私声明：您提交的信息仅用于本次物流报价，我们将严格保密。",
+    required: "必填",
+    optional: "选填",
+    submit: "获取报价",
+    submitting: "提交中…",
+    successTitle: "感谢询价！",
+    successBody:
+      "艾瑞斯工程物流团队将在 2-4 小时内与您联系。",
+    reset: "再次填写",
+  },
+  faq: faqZh,
   footer: {
     rights: "© 艾瑞斯航运 IRIS SHIPPING. All rights reserved.",
     quickLinks: "快速链接",

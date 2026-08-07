@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { MediaFrame } from "@/components/MediaFrame";
+import { FleetGallery } from "@/components/FleetGallery";
+import { PageBanner } from "@/components/PageBanner";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
 export default async function FleetPage({
@@ -13,27 +14,15 @@ export default async function FleetPage({
 
   return (
     <>
-      <section className="bg-[var(--iris-navy)] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
-          <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold md:text-5xl">
-            {dict.fleet.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-white/80">{dict.fleet.subtitle}</p>
-        </div>
-      </section>
+      <PageBanner
+        title={dict.fleet.title}
+        subtitle={dict.fleet.subtitle}
+        imageSrc="/images/banner3-v4.jpg"
+      />
 
       <section className="section-pad mx-auto max-w-6xl">
         <div className="mb-10">
-          <MediaFrame
-            src={undefined}
-            alt={raw === "zh" ? "船队照片待补充" : "Fleet photo placeholder"}
-            className="aspect-[21/9] rounded-lg"
-          />
-          <p className="mt-2 text-center text-xs text-[var(--iris-steel)]">
-            {raw === "zh"
-              ? "船队实拍图稍后补充"
-              : "Fleet photography to be added"}
-          </p>
+          <FleetGallery locale={raw} />
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -58,6 +47,18 @@ export default async function FleetPage({
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="w-full bg-black" aria-hidden>
+        <video
+          className="block h-auto max-h-[70vh] w-full object-cover"
+          src="/videos/vessel.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
       </section>
     </>
   );

@@ -100,7 +100,7 @@ export function Header({ locale, dict }: Props) {
           <div className="flex shrink-0 items-center gap-3 pb-0.5">
             <LanguageSwitch locale={locale} tone="dark" />
             <Link
-              href={localePath(locale, "contact")}
+              href={localePath(locale, "quote")}
               className="header-quote group inline-flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.06em] text-white transition-colors duration-200"
             >
               <span className="header-quote-icon flex h-10 w-10 items-center justify-center bg-[var(--ulogix-red)] transition-[border-radius] duration-200 ease-out">

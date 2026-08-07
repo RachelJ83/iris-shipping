@@ -51,6 +51,7 @@ export function AboutCollage({ mainSrc, topSrc, bottomSrc }: Props) {
             className="object-cover"
             sizes="540px"
             priority
+            unoptimized
           />
         </div>
       </div>
@@ -58,15 +59,17 @@ export function AboutCollage({ mainSrc, topSrc, bottomSrc }: Props) {
       {/* Top-right — start higher & further right; scroll → move right */}
       <motion.div
         style={{ x: xTop }}
-        className="absolute -right-6 -top-10 z-[3] hidden w-[58%] lg:block 2xl:-right-10 2xl:-top-14"
+        className="absolute -right-6 -top-5 z-[3] hidden w-[58%] lg:block 2xl:-right-10 2xl:-top-9"
       >
-        <div className="about-collage-item relative aspect-[301/226] overflow-hidden rounded-none">
+        <div className="about-collage-item relative aspect-[5/3] overflow-hidden rounded-none bg-[var(--iris-mist)]">
           <Image
             src={topSrc}
             alt=""
             fill
             className="object-cover object-center"
             sizes="320px"
+            priority
+            unoptimized
           />
         </div>
       </motion.div>
@@ -83,6 +86,7 @@ export function AboutCollage({ mainSrc, topSrc, bottomSrc }: Props) {
             fill
             className="object-cover object-center"
             sizes="240px"
+            unoptimized
           />
         </div>
       </motion.div>

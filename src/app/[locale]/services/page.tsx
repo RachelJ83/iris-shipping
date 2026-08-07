@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { MediaFrame } from "@/components/MediaFrame";
+import { PageBanner } from "@/components/PageBanner";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
 export default async function ServicesPage({
@@ -13,14 +14,12 @@ export default async function ServicesPage({
 
   return (
     <>
-      <section className="bg-[var(--iris-navy)] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
-          <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold md:text-5xl">
-            {dict.services.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-white/80">{dict.services.subtitle}</p>
-        </div>
-      </section>
+      <PageBanner
+        title={dict.services.title}
+        subtitle={dict.services.subtitle}
+        imageSrc="/images/banner2-v5.jpg"
+        imageClassName="object-cover object-[center_calc(50%+20px)]"
+      />
 
       <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 md:px-6 md:py-20">
         {dict.services.blocks.map((block, index) => {
@@ -41,6 +40,18 @@ export default async function ServicesPage({
                 <p className="mt-4 text-base leading-relaxed text-[var(--iris-steel)]">
                   {block.body}
                 </p>
+                {block.highlights && block.highlights.length > 0 && (
+                  <ul className="mt-6 space-y-2.5 border-l-2 border-[var(--ulogix-red)] pl-4">
+                    {block.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="text-sm leading-relaxed text-[var(--iris-ink)] md:text-base"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               <div
@@ -48,9 +59,9 @@ export default async function ServicesPage({
                   block.images.length > 1 ? "grid-cols-2" : "grid-cols-1"
                 } ${reverse ? "md:order-1" : ""}`}
               >
-                {block.images.map((src) => (
+                {block.images.map((src, imageIndex) => (
                   <MediaFrame
-                    key={src}
+                    key={`${block.id}-${imageIndex}`}
                     src={src}
                     alt={block.title}
                     className={`rounded-lg ${

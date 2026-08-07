@@ -4,11 +4,18 @@ type Props = {
   src?: string;
   alt: string;
   className?: string;
+  imageClassName?: string;
   priority?: boolean;
 };
 
 /** Real image or labeled placeholder when src is missing. */
-export function MediaFrame({ src, alt, className = "", priority }: Props) {
+export function MediaFrame({
+  src,
+  alt,
+  className = "",
+  imageClassName = "object-cover",
+  priority,
+}: Props) {
   if (!src) {
     return (
       <div
@@ -23,15 +30,19 @@ export function MediaFrame({ src, alt, className = "", priority }: Props) {
     );
   }
 
+  const isAbsoluteFill = /\babsolute\b/.test(className) && /\binset-0\b/.test(className);
+
   return (
     <div className={`overflow-hidden ${className}`}>
-      <div className="relative h-full min-h-[12rem] w-full">
+      <div
+        className={`relative h-full w-full ${isAbsoluteFill ? "min-h-0" : "min-h-[12rem]"}`}
+      >
         <Image
           src={src}
           alt={alt}
           fill
           priority={priority}
-          className="object-cover"
+          className={imageClassName}
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       </div>

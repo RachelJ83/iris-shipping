@@ -42,8 +42,8 @@ export default async function HomePage({
           </div>
           <div className="relative flex justify-end lg:translate-x-4 xl:translate-x-10">
             <AboutCollage
-              mainSrc="/template/index-1-490x367.jpg"
-              topSrc="/images/about2.jpg"
+              mainSrc="/images/about3.jpg"
+              topSrc="/images/about2-v7.jpg"
               bottomSrc="/images/about-collage-side.jpg"
             />
           </div>
@@ -100,14 +100,14 @@ export default async function HomePage({
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {[
             {
-              img: "/template/post-1-610x412.jpg",
+              img: "/images/case-home1-v4.jpg",
               title:
                 raw === "zh"
                   ? "钢材与吨袋散杂运输持续服务核心航线"
                   : "Steel & jumbo-bag breakbulk on core lanes",
             },
             {
-              img: "/template/post-2-610x412.jpg",
+              img: "/images/case-home2-v4.jpg",
               title:
                 raw === "zh"
                   ? "车辆与工程项目物流经验不断积累"
@@ -135,16 +135,58 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* CTA band */}
-      <section className="bg-[var(--ulogix-deep)]">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 text-white md:grid-cols-2 md:px-6">
-          <p className="text-sm leading-relaxed text-white/80 md:text-base">
-            {dict.home.fleetPreviewBody}
-          </p>
-          <p className="text-sm leading-relaxed text-white/80 md:text-base">
-            {dict.brand.slogan}
-          </p>
+      {/* FAQ teaser — GEO entry to full FAQ page */}
+      <section className="bg-[var(--ulogix-gray)]">
+        <div className="section-pad mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="section-title normal-case">{dict.faq.homeTitle}</h2>
+            <Link
+              href={localePath(raw, "faq")}
+              className="inline-flex items-center gap-3 font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-wide text-[var(--ulogix-deep)]"
+            >
+              {dict.faq.homeCta}
+              <span className="flex h-7 w-7 items-center justify-center bg-[var(--ulogix-red)] text-sm text-white">
+                →
+              </span>
+            </Link>
+          </div>
+          <ul className="mt-8 divide-y divide-black/5 border border-black/5 bg-white">
+            {dict.faq.homeIds
+              .map((id) => dict.faq.items.find((item) => item.id === id))
+              .filter((item): item is NonNullable<typeof item> => Boolean(item))
+              .map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={`${localePath(raw, "faq")}#${item.id}`}
+                    className="flex items-start justify-between gap-4 px-5 py-5 transition hover:bg-[var(--ulogix-gray)]/50 md:px-6"
+                  >
+                    <span className="font-[family-name:var(--font-display)] text-base font-light leading-snug text-[var(--ulogix-deep)] md:text-lg">
+                      {item.q}
+                    </span>
+                    <span
+                      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center bg-[var(--ulogix-red)] text-sm font-bold text-white"
+                      aria-hidden
+                    >
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+          </ul>
         </div>
+      </section>
+
+      {/* Globe ambient video — muted loop below news */}
+      <section className="w-full bg-black" aria-hidden>
+        <video
+          className="block h-auto max-h-[70vh] w-full object-cover"
+          src="/videos/globe.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
       </section>
     </>
   );

@@ -29,7 +29,7 @@ export function Footer({ locale, dict }: Props) {
               {dict.services.title}
             </p>
             <ul className="mt-4 space-y-2 text-sm text-white/75">
-              {dict.services.blocks.slice(0, 5).map((b) => (
+              {dict.services.blocks.map((b) => (
                 <li key={b.id}>
                   <Link
                     href={`${localePath(locale, "services")}#${b.id}`}

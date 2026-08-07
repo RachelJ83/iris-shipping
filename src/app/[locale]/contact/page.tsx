@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageBanner } from "@/components/PageBanner";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
 export default async function ContactPage({
@@ -13,14 +14,13 @@ export default async function ContactPage({
 
   return (
     <>
-      <section className="bg-[var(--iris-navy)] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
-          <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold md:text-5xl">
-            {c.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-white/80">{c.subtitle}</p>
-        </div>
-      </section>
+      <PageBanner
+        title={c.title}
+        subtitle={c.subtitle}
+        imageSrc="/images/banner4-v10.jpg"
+        imageClassName="object-cover object-[center_calc(50%+40px)] scale-[1.5] translate-x-[16%]"
+        priority
+      />
 
       <section className="section-pad mx-auto max-w-6xl">
         <div className="grid gap-8 md:grid-cols-2">

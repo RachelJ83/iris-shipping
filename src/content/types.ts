@@ -9,12 +9,30 @@ export type ServiceBlock = {
   id: string;
   title: string;
   body: string;
+  /** Optional bullet points for the detail page */
+  highlights?: string[];
   images: string[];
 };
 
 export type FleetVessel = {
   name: string;
   specs: string[];
+};
+
+export type FaqItem = {
+  id: string;
+  q: string;
+  a: string;
+};
+
+export type FaqSection = {
+  title: string;
+  subtitle: string;
+  homeTitle: string;
+  homeCta: string;
+  /** Item ids shown on the homepage teaser */
+  homeIds: string[];
+  items: FaqItem[];
 };
 
 export type Dictionary = {
@@ -79,15 +97,23 @@ export type Dictionary = {
   };
   about: {
     title: string;
+    /** Banner lead under the page title */
     intro: string;
-    coreTitle: string;
-    coreBody: string;
-    corePoints: string[];
-    emergingTitle: string;
-    emergingBody: string;
-    emergingPoints: string[];
-    moreTitle: string;
-    moreBody: string;
+    /** Visual for section 01 — empty string shows placeholder */
+    heroImage: string;
+    stats: { value: string; label: string }[];
+    cargoTypes: { id: string; label: string }[];
+    fleetVessels: { dwt: string; name: string }[];
+    supplyLinks: { id: string; label: string }[];
+    sections: {
+      index: string;
+      titleZh: string;
+      titleEn: string;
+      headlineZh: string;
+      headlineEn: string;
+      bodyZh: string;
+      bodyEn: string;
+    }[];
   };
   services: {
     title: string;
@@ -107,6 +133,60 @@ export type Dictionary = {
     partnersLabel: string;
     partners: string[];
   };
+  quote: {
+    title: string;
+    subtitle: string;
+    sections: {
+      contact: string;
+      cargo: string;
+      schedule: string;
+    };
+    fields: {
+      company: string;
+      pic: string;
+      phone: string;
+      email: string;
+      cargo: string;
+      quantity: string;
+      weight: string;
+      volume: string;
+      pol: string;
+      pod: string;
+      ldTerm: string;
+      readyDate: string;
+      remarks: string;
+      attachments: string;
+      captcha: string;
+    };
+    placeholders: {
+      cargo: string;
+      quantity: string;
+      weight: string;
+      volume: string;
+      port: string;
+      remarks: string;
+      phone: string;
+      captcha: string;
+    };
+    ldOptions: { value: string; label: string }[];
+    attachmentsHint: string;
+    attachmentsTypes: string;
+    attachmentsButton: string;
+    attachmentsRemove: string;
+    emailInvalid: string;
+    phonePrefix: string;
+    captchaInvalid: string;
+    captchaRefresh: string;
+    privacy: string;
+    required: string;
+    optional: string;
+    submit: string;
+    submitting: string;
+    successTitle: string;
+    successBody: string;
+    reset: string;
+  };
+  faq: FaqSection;
   footer: {
     rights: string;
     quickLinks: string;
