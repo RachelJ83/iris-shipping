@@ -18,13 +18,13 @@ export default async function QuotePage({
       <PageBanner
         title={q.title}
         subtitle={q.subtitle}
-        imageSrc="/images/banner5.jpg"
+        imageSrc="/images/banner-quote.jpg"
         priority
       />
 
       <section className="bg-[var(--iris-mist)]">
         <div className="section-pad mx-auto max-w-3xl">
-          <QuoteForm copy={q} />
+          <QuoteForm copy={q} locale={raw} />
         </div>
       </section>
     </>

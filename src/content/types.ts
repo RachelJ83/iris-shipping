@@ -35,6 +35,40 @@ export type FaqSection = {
   items: FaqItem[];
 };
 
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  image: string;
+  date: string;
+  route: string;
+  difficulty: string;
+  summary: string;
+  body: string;
+};
+
+export type CoreRoute = {
+  id: string;
+  origin: string;
+  destination: string;
+  summary: string;
+  tags: string[];
+  /** Percentage coords in map viewBox 0–100 / 0–62 */
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+};
+
+export type CasesSection = {
+  title: string;
+  subtitle: string;
+  homeTitle: string;
+  labels: {
+    date: string;
+    route: string;
+    difficulty: string;
+  };
+  items: CaseStudy[];
+};
+
 export type Dictionary = {
   meta: {
     title: string;
@@ -67,6 +101,8 @@ export type Dictionary = {
       title: string;
       subtitle: string;
       tags: string[];
+      /** CSS object-position, e.g. "65% 50%" — shifts crop focus */
+      objectPosition?: string;
     }[];
     servicesTitle: string;
     servicesSubtitle: string;
@@ -81,7 +117,10 @@ export type Dictionary = {
     aboutBody: string;
     aboutCta: string;
     routesTitle: string;
+    /** @deprecated prefer coreRoutes for the map UI */
     routes: string[];
+    coreRoutes: CoreRoute[];
+    viewScheduleCta: string;
     fleetPreviewTitle: string;
     fleetPreviewBody: string;
     partnersTitle: string;
@@ -99,12 +138,12 @@ export type Dictionary = {
     title: string;
     /** Banner lead under the page title */
     intro: string;
-    /** Visual for section 01 — empty string shows placeholder */
-    heroImage: string;
+    /** Carousel images for section 01 */
+    heroSlides: string[];
     stats: { value: string; label: string }[];
-    cargoTypes: { id: string; label: string }[];
+    cargoTypes: { id: string; label: string; image: string }[];
     fleetVessels: { dwt: string; name: string }[];
-    supplyLinks: { id: string; label: string }[];
+    supplyLinks: { id: string; label: string; image?: string }[];
     sections: {
       index: string;
       titleZh: string;
@@ -125,13 +164,68 @@ export type Dictionary = {
     subtitle: string;
     vessels: FleetVessel[];
   };
+  schedule: {
+    title: string;
+    subtitle: string;
+    note: string;
+    columns: {
+      area: string;
+      vessel: string;
+      laycan: string;
+      lp: string;
+      dp: string;
+    };
+    viewCta: string;
+  };
   contact: {
     title: string;
     subtitle: string;
     addressLabel: string;
     address: string;
-    partnersLabel: string;
-    partners: string[];
+    phoneLabel: string;
+    phone: string;
+    emailLabel: string;
+    email: string;
+    wechatLabel: string;
+    wechat: string;
+    form: {
+      title: string;
+      fields: {
+        name: string;
+        company: string;
+        email: string;
+        phone: string;
+        serviceType: string;
+        message: string;
+        captcha: string;
+      };
+      placeholders: {
+        name: string;
+        company: string;
+        email: string;
+        phone: string;
+        message: string;
+        captcha: string;
+      };
+      phonePrefix: string;
+      serviceTypes: { value: string; label: string }[];
+      submit: string;
+      submitting: string;
+      submitError: string;
+      successTitle: string;
+      successBody: string;
+      emailInvalid: string;
+      captchaInvalid: string;
+      captchaRefresh: string;
+      required: string;
+    };
+    info: {
+      title: string;
+      wechatScanHint: string;
+      wechatQrAlt: string;
+      badges: { title: string; description: string }[];
+      responsePromise: string;
+    };
   };
   quote: {
     title: string;
@@ -164,10 +258,13 @@ export type Dictionary = {
       weight: string;
       volume: string;
       port: string;
+      pol: string;
+      pod: string;
       remarks: string;
       phone: string;
       captcha: string;
     };
+    portHint: string;
     ldOptions: { value: string; label: string }[];
     attachmentsHint: string;
     attachmentsTypes: string;
@@ -182,13 +279,17 @@ export type Dictionary = {
     optional: string;
     submit: string;
     submitting: string;
+    submitError: string;
     successTitle: string;
     successBody: string;
     reset: string;
   };
   faq: FaqSection;
+  cases: CasesSection;
   footer: {
     rights: string;
     quickLinks: string;
+    /** Footer-only links (may include pages not in top nav) */
+    links: NavItem[];
   };
 };

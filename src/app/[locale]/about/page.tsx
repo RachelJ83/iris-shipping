@@ -1,7 +1,9 @@
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MediaFrame } from "@/components/MediaFrame";
+import { AboutHeroCarousel } from "@/components/AboutHeroCarousel";
 import { PageBanner } from "@/components/PageBanner";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, isLocale, localePath } from "@/lib/i18n";
 
 function SectionLabel({
   index,
@@ -42,14 +44,14 @@ function AboutIcon({ id }: { id: string }) {
           <path d="M7 5v14M17 5v14" stroke="currentColor" />
         </svg>
       );
-    case "nev":
+    case "commercial-vehicle":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden>
           <path
             d="M4 14h16l-1.5-5H6L4 14Zm2 0v3m12-3v3M7 17h2m6 0h2"
             stroke="currentColor"
           />
-          <path d="M11 9 9.5 12h2L10 15" stroke="currentColor" />
+          <path d="M8 9h8" stroke="currentColor" />
         </svg>
       );
     case "ocean":
@@ -83,17 +85,30 @@ function AboutIcon({ id }: { id: string }) {
     case "truck":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden>
-          <path d="M3 15h11V7H3v8Zm11 0h4l3 3v-5h-7v2Z" stroke="currentColor" />
-          <circle cx="7" cy="17" r="1.5" fill="currentColor" />
-          <circle cx="17" cy="17" r="1.5" fill="currentColor" />
+          <path
+            d="M2 7.5h12.5V15H2V7.5Z"
+            stroke="currentColor"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M14.5 10h3.2L20 13v2h-5.5v-5Z"
+            stroke="currentColor"
+            strokeLinejoin="round"
+          />
+          <path d="M4.5 15v1.2M17.5 15v1.2" stroke="currentColor" />
+          <circle cx="6.5" cy="17" r="1.6" stroke="currentColor" />
+          <circle cx="16.5" cy="17" r="1.6" stroke="currentColor" />
         </svg>
       );
     case "lastmile":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={common} aria-hidden>
-          <path d="M12 3v10" stroke="currentColor" />
-          <path d="M8 7l4-4 4 4" stroke="currentColor" />
-          <path d="M5 14h14v6H5v-6Z" stroke="currentColor" />
+          <path
+            d="M12 21s6.5-5.2 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.8 12 21 12 21Z"
+            stroke="currentColor"
+            strokeLinejoin="round"
+          />
+          <circle cx="12" cy="10.5" r="2.4" stroke="currentColor" />
         </svg>
       );
     default:
@@ -121,7 +136,7 @@ export default async function AboutPage({
 
   return (
     <>
-      <PageBanner title={a.title} subtitle={a.intro} imageSrc="/images/banner1.jpg" />
+      <PageBanner title={a.title} subtitle={a.intro} imageSrc="/images/banner-about.jpg" />
 
       {/* 01 — text + visual */}
       {s01 && (
@@ -140,12 +155,8 @@ export default async function AboutPage({
                 {isZh ? s01.bodyZh : s01.bodyEn}
               </p>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden bg-[var(--ulogix-gray)] ring-1 ring-black/5">
-              <MediaFrame
-                src={a.heroImage || undefined}
-                alt={isZh ? "自营船舶与港口作业（待替换）" : "Owned vessel / port ops (placeholder)"}
-                className="absolute inset-0 h-full w-full"
-              />
+            <div className="relative aspect-[4/3] overflow-hidden ring-1 ring-black/5">
+              <AboutHeroCarousel slides={a.heroSlides} locale={raw} />
             </div>
           </div>
         </section>
@@ -187,17 +198,43 @@ export default async function AboutPage({
               {a.cargoTypes.map((item) => (
                 <li
                   key={item.id}
-                  className="border border-black/5 bg-white px-5 py-6 transition hover:border-[var(--ulogix-red)]/30"
+                  className="group relative overflow-hidden border border-black/5 px-5 py-6"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center bg-[var(--ulogix-deep)] text-white">
-                    <AboutIcon id={item.id} />
-                  </span>
-                  <p className="mt-4 font-[family-name:var(--font-display)] text-base font-semibold text-[var(--ulogix-deep)]">
-                    {item.label}
-                  </p>
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    className="object-cover transition duration-500 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-0 bg-[var(--ulogix-deep)]/50 transition group-hover:bg-[var(--ulogix-deep)]/40" />
+                  <div className="relative">
+                    <span className="flex h-11 w-11 items-center justify-center bg-[var(--ulogix-red)] text-white transition-colors duration-300 group-hover:bg-[var(--ulogix-deep)]">
+                      <AboutIcon id={item.id} />
+                    </span>
+                    <p className="mt-4 font-[family-name:var(--font-display)] text-base font-semibold text-white">
+                      {item.label}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
+
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Link
+                href={localePath(raw, "quote")}
+                className="inline-flex items-center gap-3 border border-[var(--ulogix-red)] bg-[var(--ulogix-red)] px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-[var(--ulogix-red)]"
+              >
+                {dict.cta.quote}
+                <span aria-hidden>→</span>
+              </Link>
+              <Link
+                href={localePath(raw, "contact")}
+                className="inline-flex items-center gap-3 border border-[var(--ulogix-deep)] bg-white px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-[var(--ulogix-deep)] transition hover:bg-[var(--ulogix-deep)] hover:text-white"
+              >
+                {dict.cta.contact}
+              </Link>
+            </div>
           </div>
         </section>
       )}
@@ -251,19 +288,48 @@ export default async function AboutPage({
               {isZh ? s04.bodyZh : s04.bodyEn}
             </p>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {a.supplyLinks.map((item) => (
+              {a.supplyLinks.map((item) => {
+                const imagePos =
+                  item.id === "air"
+                    ? "object-[center_32%]"
+                    : item.id === "ocean"
+                      ? "object-[center_42%]"
+                      : item.id === "truck"
+                        ? "object-[center_45%]"
+                        : "object-center";
+
+                return (
                 <li
                   key={item.id}
-                  className="flex items-center gap-4 border border-black/5 bg-white px-5 py-5"
+                  className={`group relative flex items-center gap-4 overflow-hidden border border-black/5 px-5 py-5 ${
+                    item.image ? "bg-[var(--ulogix-deep)]" : "bg-white"
+                  }`}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--ulogix-deep)] text-white">
+                  {item.image && (
+                    <>
+                      <Image
+                        src={item.image}
+                        alt=""
+                        fill
+                        className={`object-cover transition duration-500 group-hover:scale-105 ${imagePos}`}
+                        sizes="(max-width: 1024px) 50vw, 33vw"
+                      />
+                      <div className="absolute inset-0 bg-[var(--ulogix-deep)]/50 transition group-hover:bg-[var(--ulogix-deep)]/40" />
+                    </>
+                  )}
+                  <span className="relative flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--ulogix-red)] text-white transition-colors duration-300 group-hover:bg-[var(--ulogix-deep)]">
                     <AboutIcon id={item.id} />
                   </span>
-                  <p className="font-[family-name:var(--font-display)] text-base font-semibold text-[var(--ulogix-deep)]">
+                  <p
+                    className={`relative font-[family-name:var(--font-display)] text-base font-semibold ${
+                      item.image ? "text-white" : "text-[var(--ulogix-deep)]"
+                    }`}
+                  >
                     {item.label}
                   </p>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         </section>

@@ -1,11 +1,22 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AboutCollage } from "@/components/AboutCollage";
+import { CasesMarquee } from "@/components/CasesMarquee";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { HeroSlider } from "@/components/HeroSlider";
 import { OpportunityBand } from "@/components/OpportunityBand";
+import { PartnersMarquee } from "@/components/PartnersMarquee";
+import { AmbientVideo } from "@/components/AmbientVideo";
+import { RoutesMap } from "@/components/RoutesMap";
 import { ServicesShowcase } from "@/components/ServicesShowcase";
+import { TextArrowLink } from "@/components/TextArrowLink";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
+
+const partnerLogos = [
+  { name: "Pacific Basin", src: "/images/partners/pacific-basin.png" },
+  { name: "COSCO SHIPPING", src: "/images/partners/cosco.png" },
+  { name: "TOPSKEEN", src: "/images/partners/topskeen.png" },
+];
 
 export default async function HomePage({
   params,
@@ -15,30 +26,40 @@ export default async function HomePage({
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const dict = getDictionary(raw);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: dict.faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <HeroSlider locale={raw} dict={dict} />
 
       {/* About — tall white band like ULogix, collage pushed right */}
-      <section className="flex min-h-[92svh] items-center bg-white">
-        <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-4 py-20 md:px-6 md:py-28 lg:grid-cols-2 lg:gap-6 xl:gap-10">
+      <section className="flex items-center bg-white lg:min-h-[92svh]">
+        <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-4 py-14 md:gap-10 md:px-6 md:py-28 lg:grid-cols-2 lg:gap-6 xl:gap-10">
           <div className="max-w-xl lg:pr-4">
-            <h2 className="font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-[var(--ulogix-deep)] md:text-5xl">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--ulogix-deep)] sm:text-4xl md:text-5xl">
               {dict.home.aboutTitle}
             </h2>
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-gray-600 md:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-600 md:mt-8 md:text-lg">
               {dict.home.aboutBody}
             </p>
-            <Link
+            <TextArrowLink
               href={localePath(raw, "about")}
-              className="mt-8 inline-flex items-center gap-4 font-[family-name:var(--font-display)] text-lg font-bold uppercase tracking-wide text-[var(--ulogix-deep)]"
+              className="mt-8 text-lg"
             >
               {dict.home.aboutCta}
-              <span className="flex h-7 w-7 items-center justify-center bg-[var(--ulogix-red)] text-sm text-white">
-                →
-              </span>
-            </Link>
+            </TextArrowLink>
           </div>
           <div className="relative flex justify-end lg:translate-x-4 xl:translate-x-10">
             <AboutCollage
@@ -59,7 +80,11 @@ export default async function HomePage({
             ? "/videos/iris-intro-zh.mp4"
             : "/videos/iris-intro-en.mp4"
         }
-        posterSrc="/videos/iris-intro.jpg"
+        posterSrc={
+          raw === "zh"
+            ? "/videos/iris-intro.jpg"
+            : "/videos/iris-intro-en.jpg"
+        }
       />
 
       <ServicesShowcase
@@ -72,122 +97,56 @@ export default async function HomePage({
         ctaHref={localePath(raw, "services")}
       />
 
-      {/* Partners */}
-      <section className="section-pad mx-auto max-w-6xl">
-        <h2 className="max-w-3xl font-[family-name:var(--font-display)] text-2xl font-bold uppercase md:text-3xl">
-          {dict.home.partnersTitle}{" "}
-          <span className="text-[var(--ulogix-red)]">
-            {dict.contact.partners.join(" / ")}
-          </span>
-        </h2>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-          {dict.home.routes.map((route) => (
-            <li
-              key={route}
-              className="border border-black/5 bg-[var(--ulogix-gray)] px-4 py-4 text-sm text-[var(--ulogix-deep)]"
-            >
-              {route}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Core routes — full-width immersive map */}
+      <RoutesMap
+        title={dict.home.routesTitle}
+        routes={dict.home.coreRoutes}
+        locale={raw}
+        scheduleHref={localePath(raw, "schedule")}
+        scheduleLabel={dict.home.viewScheduleCta}
+      />
 
-      {/* Latest news — keep layout, use ops photos */}
-      <section className="section-pad mx-auto max-w-6xl pt-0">
-        <h2 className="section-title normal-case">
-          {raw === "zh" ? "业务动态" : "Latest news"}
-        </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {[
-            {
-              img: "/images/case-home1-v4.jpg",
-              title:
-                raw === "zh"
-                  ? "钢材与吨袋散杂运输持续服务核心航线"
-                  : "Steel & jumbo-bag breakbulk on core lanes",
-            },
-            {
-              img: "/images/case-home2-v4.jpg",
-              title:
-                raw === "zh"
-                  ? "车辆与工程项目物流经验不断积累"
-                  : "Growing expertise in vehicle & project cargo",
-            },
-          ].map((item) => (
-            <article key={item.title} className="group">
-              <div className="relative aspect-[610/412] overflow-hidden">
-                <Image
-                  src={item.img}
-                  alt=""
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                  sizes="610px"
-                />
-                <div className="absolute bottom-0 left-0 bg-[var(--ulogix-red)] px-3 py-1 text-xs font-bold text-white">
-                  IRIS
-                </div>
-              </div>
-              <h3 className="mt-4 text-lg font-semibold leading-snug text-[var(--ulogix-deep)]">
-                {item.title}
-              </h3>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ teaser — GEO entry to full FAQ page */}
+      {/* Partners — seamless grayscale marquee */}
       <section className="bg-[var(--ulogix-gray)]">
-        <div className="section-pad mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="section-title normal-case">{dict.faq.homeTitle}</h2>
-            <Link
-              href={localePath(raw, "faq")}
-              className="inline-flex items-center gap-3 font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-wide text-[var(--ulogix-deep)]"
-            >
-              {dict.faq.homeCta}
-              <span className="flex h-7 w-7 items-center justify-center bg-[var(--ulogix-red)] text-sm text-white">
-                →
-              </span>
-            </Link>
-          </div>
-          <ul className="mt-8 divide-y divide-black/5 border border-black/5 bg-white">
-            {dict.faq.homeIds
-              .map((id) => dict.faq.items.find((item) => item.id === id))
-              .filter((item): item is NonNullable<typeof item> => Boolean(item))
-              .map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href={`${localePath(raw, "faq")}#${item.id}`}
-                    className="flex items-start justify-between gap-4 px-5 py-5 transition hover:bg-[var(--ulogix-gray)]/50 md:px-6"
-                  >
-                    <span className="font-[family-name:var(--font-display)] text-base font-light leading-snug text-[var(--ulogix-deep)] md:text-lg">
-                      {item.q}
-                    </span>
-                    <span
-                      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center bg-[var(--ulogix-red)] text-sm font-bold text-white"
-                      aria-hidden
-                    >
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-          </ul>
+        <div className="mx-auto max-w-6xl px-4 pt-14 md:px-6 md:pt-20">
+          <h2 className="section-title normal-case">{dict.home.partnersTitle}</h2>
         </div>
+        <PartnersMarquee logos={partnerLogos} />
       </section>
 
-      {/* Globe ambient video — muted loop below news */}
-      <section className="w-full bg-black" aria-hidden>
-        <video
-          className="block h-auto max-h-[70vh] w-full object-cover"
-          src="/videos/globe.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+      {/* Case studies entry */}
+      <section className="bg-[var(--ulogix-gray)] pb-10 md:pb-12">
+        <div className="mx-auto max-w-6xl px-4 pt-14 md:px-6 md:pt-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="section-title normal-case">{dict.cases.homeTitle}</h2>
+            <TextArrowLink href={localePath(raw, "cases")}>
+              {raw === "zh" ? "查看全部案例" : "View all cases"}
+            </TextArrowLink>
+          </div>
+        </div>
+        <CasesMarquee
+          items={dict.cases.items}
+          casesHref={localePath(raw, "cases")}
         />
       </section>
+
+      {/* FAQ — homepage only, five questions */}
+      <section id="faq" className="bg-[var(--ulogix-gray)]">
+        <div className="section-pad mx-auto max-w-6xl">
+          <h2 className="section-title normal-case">{dict.faq.homeTitle}</h2>
+          <div className="mt-8">
+            <FaqAccordion items={dict.faq.items} />
+          </div>
+        </div>
+      </section>
+
+      {/* Globe video: desktop only — mobile WeChat/iOS block muted autoplay */}
+      <div className="hidden md:block">
+        <AmbientVideo
+          src="/videos/globe.mp4"
+          poster="/videos/globe-poster.jpg"
+        />
+      </div>
     </>
   );
 }

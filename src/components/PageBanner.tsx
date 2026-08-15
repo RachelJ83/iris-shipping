@@ -27,12 +27,12 @@ export function PageBanner({
           priority={priority}
         />
       </div>
-      <div className="relative mx-auto flex min-h-[17.5rem] max-w-6xl items-center px-4 py-16 md:min-h-[19rem] md:px-6 md:py-20">
+      <div className="relative mx-auto flex min-h-[14rem] max-w-6xl items-center px-4 py-12 sm:min-h-[17.5rem] sm:py-16 md:min-h-[19rem] md:px-6 md:py-20">
         <div>
-          <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold md:text-5xl">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold uppercase tracking-wide sm:text-4xl md:text-5xl">
             {title}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/85 md:text-lg">
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/85 sm:mt-5 sm:text-base md:text-lg">
             {subtitle}
           </p>
         </div>

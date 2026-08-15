@@ -1,4 +1,5 @@
 import type { Dictionary } from "./types";
+import { casesEn } from "./cases.en";
 import { faqEn } from "./faq.en";
 
 export const en: Dictionary = {
@@ -10,19 +11,19 @@ export const en: Dictionary = {
   brand: {
     nameZh: "艾瑞斯航运",
     nameEn: "IRIS SHIPPING",
-    slogan: "SERVICE IMPROVES QUALITY, PROFESSIONAL CREATES VALUE",
+    slogan: "SERVICE DRIVES QUALITY, EXPERTISE DELIVERS VALUE",
   },
   nav: [
     { href: "", label: "Home" },
     { href: "about", label: "About" },
     { href: "services", label: "Services" },
     { href: "fleet", label: "Fleet" },
-    { href: "faq", label: "FAQ" },
+    { href: "schedule", label: "Schedule" },
     { href: "contact", label: "Contact" },
   ],
   topbar: {
-    phone: "Phone TBD",
-    email: "Email TBD",
+    phone: "86-755-23761863",
+    email: "mkt@irisshipping.cn",
     location: "Longhua, Shenzhen · Jiuzuan 5A-1409",
   },
   cta: {
@@ -40,7 +41,7 @@ export const en: Dictionary = {
       {
         src: "/images/hero1-v2.png",
         alt: "Cargo ship at sunset",
-        title: "HEAVY LIFTS MADE LIGHT — A CLEAR PATH AHEAD",
+        title: "MOVE THE UNMOVABLE",
         subtitle:
           "Your trusted partner for global heavy-lift, breakbulk, and high-difficulty project cargo shipping.",
         tags: [
@@ -48,6 +49,7 @@ export const en: Dictionary = {
           "100% Cargo Safety Guarantee",
           "Customized Heavy-Lift Solutions",
         ],
+        objectPosition: "68% 48%",
       },
       {
         src: "/images/hero2-v2.png",
@@ -76,18 +78,18 @@ export const en: Dictionary = {
     ],
     servicesTitle: "Global Logistics Services",
     servicesSubtitle:
-      "Break bulk, RORO, bulk chartering, OOG, air freight and supply chain — one integrated platform.",
+      "Breakbulk, Ro-Ro, bulk chartering, OOG, air freight and supply chain — one integrated platform.",
     servicesCta: "View All Services",
     serviceCards: [
       {
-        title: "Break Bulk",
-        lines: ["BREAK BULK"],
+        title: "Breakbulk Shipping",
+        lines: ["BREAKBULK", "SHIPPING"],
         image: "/images/services/service-break-bulk.jpg",
         href: "services#break-bulk",
       },
       {
-        title: "RORO Transportation",
-        lines: ["RORO"],
+        title: "Ro-Ro Shipping",
+        lines: ["RO-RO SHIPPING"],
         image: "/images/services/service-roro.jpg",
         href: "services#roro",
       },
@@ -98,8 +100,8 @@ export const en: Dictionary = {
         href: "services#bulk-chartering",
       },
       {
-        title: "OOG Special Containers",
-        lines: ["OOG"],
+        title: "OOG & Special Containers",
+        lines: ["OOG & SPECIAL", "CONTAINERS"],
         image: "/images/services/service-oog.jpg",
         href: "services#oog",
       },
@@ -110,15 +112,15 @@ export const en: Dictionary = {
         href: "services#air-freight",
       },
       {
-        title: "Supply Chain Service",
-        lines: ["SUPPLY CHAIN"],
+        title: "Global Supply Chain Solutions",
+        lines: ["GLOBAL SUPPLY CHAIN", "SOLUTIONS"],
         image: "/images/services/service-supply-chain.jpg",
         href: "services#supply-chain",
       },
     ],
-    aboutTitle: "ABOUT IRIS SHIPPING",
+    aboutTitle: "ABOUT US",
     aboutBody:
-      "Founded in 2015, IRIS Shipping has dedicated over a decade to mastering ocean freight, breakbulk, and multimodal logistics. We deliver precise, reliable, and end-to-end supply chain solutions tailored to your global trade needs.",
+      "With over a decade of industry expertise, IRIS Shipping is a premier integrated maritime and logistics provider. Backed by solid asset strength and flexible fleet capacity, we specialize in breakbulk cargo, OOG containers, chartering operations, and end-to-end supply chain management.",
     aboutCta: "LEARN MORE",
     routesTitle: "Core Routes",
     routes: [
@@ -127,6 +129,49 @@ export const en: Dictionary = {
       "South China → Southeast Asia voyage charter",
       "Shenzhen OOG special containers · Europe / Med",
     ],
+    coreRoutes: [
+      {
+        id: "wcsa",
+        origin: "China",
+        destination: "West Coast South America",
+        summary:
+          "Flagship corridor for steel, jumbo bags, equipment and project breakbulk.",
+        tags: ["Steel", "Jumbo bags", "Project cargo", "Machinery"],
+        from: { x: 74.2, y: 27.0 },
+        to: { x: 28.5, y: 38.5 },
+      },
+      {
+        id: "waf",
+        origin: "China",
+        destination: "West Africa",
+        summary:
+          "Breakbulk services for vehicles, construction equipment and dry cargo.",
+        tags: ["Vehicles", "Machinery", "Breakbulk"],
+        from: { x: 74.2, y: 27.0 },
+        to: { x: 46, y: 35 },
+      },
+      {
+        id: "sea",
+        origin: "South China",
+        destination: "Southeast Asia",
+        summary:
+          "Voyage charters matched to volume and schedule for regional dry bulk and projects.",
+        tags: ["Voyage charter", "Dry bulk"],
+        from: { x: 74.2, y: 27.0 },
+        to: { x: 76.5, y: 37 },
+      },
+      {
+        id: "eu-med",
+        origin: "Shenzhen",
+        destination: "Europe / Mediterranean",
+        summary:
+          "OOG special containers and out-of-gauge cargo with securing and routing support.",
+        tags: ["OOG", "Special containers"],
+        from: { x: 74.2, y: 27.0 },
+        to: { x: 53, y: 23 },
+      },
+    ],
+    viewScheduleCta: "View schedule",
     fleetPreviewTitle: "Our Fleet",
     fleetPreviewBody:
       "Two owned vessels today: Supramax 53,378 DWT and Kamsarmax 82,612 DWT — with continued fleet expansion ahead.",
@@ -135,9 +180,9 @@ export const en: Dictionary = {
     emergingBody:
       "International bulk chartering is a focus for the years ahead, with steady services on China–Southeast Asia and Southeast Asia–China / Middle East lanes.",
     opportunityTitle:
-      "WE OPEN UNLIMITED OPPORTUNITIES FOR THE DEVELOPMENT OF YOUR BUSINESS!",
+      "ACCELERATE GLOBAL EXPANSION WITH OUR OWNED FLEET & INTEGRATED LOGISTICS",
     opportunityBody:
-      "With IRIS Shipping, your business gains extra opportunities for faster development worldwide. Watch the video below to learn more about our partnership and capabilities.",
+      "Efficient worldwide access, securing logistics corridors for cross-border trade. Combining owned capacity with deep operational experience, we safeguard your global business expansion.",
     stats: [
       { value: 10, suffix: "+", label: "Professional experience" },
       { value: 30, suffix: "mln+", label: "Tons of cargo transported" },
@@ -145,112 +190,114 @@ export const en: Dictionary = {
     ],
   },
   about: {
-    title: "About Us",
+    title: "ABOUT US",
     intro:
-      "Connecting oceans — delivering bulk and heavy-lift logistics worldwide",
-    heroImage: "",
+      "Connecting Global Oceans — Delivering Reliable Bulk & Heavy-Lift Logistics Worldwide",
+    heroSlides: [
+      "/images/about-main1.jpg",
+      "/images/about-main2.jpg",
+      "/images/about-main3.jpg",
+    ],
     stats: [
       { value: "10+", label: "Years Experience" },
       { value: "135,000+", label: "DWT Total Capacity" },
       { value: "NVOCC", label: "Certified" },
-      { value: "4", label: "Core Trade Routes" },
+      { value: "4+", label: "Core Trade Routes" },
     ],
     cargoTypes: [
-      { id: "machinery", label: "Heavy Machinery" },
-      { id: "project", label: "Project Cargo" },
-      { id: "steel", label: "Steel Products" },
-      { id: "nev", label: "New Energy Vehicles" },
+      { id: "steel", label: "Steel Products", image: "/images/about-steel.jpg" },
+      { id: "machinery", label: "Heavy Machinery", image: "/images/about-machine.jpg" },
+      { id: "commercial-vehicle", label: "Commercial Vehicles", image: "/images/about-vehicle.jpg" },
+      { id: "project", label: "Project Cargo", image: "/images/about-large.jpg" },
     ],
     fleetVessels: [
       { dwt: "53,378 DWT", name: "Supramax" },
       { dwt: "82,612 DWT", name: "Kamsarmax" },
     ],
     supplyLinks: [
-      { id: "ocean", label: "Ocean" },
-      { id: "air", label: "Air" },
-      { id: "warehouse", label: "Warehousing" },
-      { id: "customs", label: "Customs" },
-      { id: "truck", label: "Trucking" },
-      { id: "lastmile", label: "Last-Mile" },
+      { id: "ocean", label: "Ocean", image: "/images/about-sea.jpg" },
+      { id: "air", label: "Air", image: "/images/about-air.jpg" },
+      { id: "warehouse", label: "Warehousing", image: "/images/about-warehouse.jpg" },
+      { id: "customs", label: "Customs", image: "/images/about-custom.jpg" },
+      { id: "truck", label: "Trucking", image: "/images/about-road.jpg" },
+      { id: "lastmile", label: "Last-Mile", image: "/images/about-dispatch.jpg" },
     ],
     sections: [
       {
         index: "01",
         titleZh: "品牌概述",
-        titleEn: "OUR STORY",
-        headlineZh: "立足全球，打造一站式综合航运",
-        headlineEn:
-          "Building one-stop maritime solutions with a global footprint",
+        titleEn: "BRAND OVERVIEW",
+        headlineZh: "全球视野，综合海运卓越",
+        headlineEn: "Global Vision, Integrated Ocean Shipping Excellence",
         bodyZh:
-          "艾瑞斯航运（IRIS SHIPPING）成立十余年来，始终深耕全球航运与物流领域。我们以强劲的资产实力与灵活的运力资源为支撑，已发展成为集大宗散杂货运输、集装箱特种柜、国际租船运营及全链条供应链管理于一体的综合性航运企业。我们不仅连接港口，更通过专业的物流节点协同，为客户的全球贸易保驾护航。",
+          "艾瑞斯航运深耕海运十余年，已成为领先的综合物流服务商。依托坚实的资产实力与灵活的运力配置，我们提供覆盖散杂货运输、OOG 特种柜、船舶租用及全球供应链管理的端到端解决方案。",
         bodyEn:
-          "For over a decade, IRIS SHIPPING has been deeply rooted in global shipping and logistics. Backed by strong assets and flexible fleet capacity, we have evolved into a comprehensive shipping enterprise integrating breakbulk transport, containerized OOG cargo, international chartering operations, and end-to-end supply chain management. We do more than connect ports—we safeguard global trade through precision-driven logistics execution.",
+          "With over a decade of maritime expertise, IRIS Shipping has established itself as a premier integrated logistics provider. Backed by robust asset strength and flexible fleet capacity, we deliver end-to-end solutions spanning breakbulk transport, OOG special containers, vessel chartering, and global supply chain management.",
       },
       {
         index: "02",
         titleZh: "核心优势",
-        titleEn: "CORE CAPABILITIES",
-        headlineZh: "精通大件与特种运输，深耕核心航线",
-        headlineEn:
-          "Specialized cargo expertise on our core trade lanes",
+        titleEn: "CORE ADVANTAGES",
+        headlineZh: "深耕战略航线，精通特种货物",
+        headlineEn: "Specialized Cargo Expertise Across Strategic Trade Routes",
         bodyZh:
-          "我们长期专注于中国至中南美、加勒比、非洲及东南亚等核心航线的散杂船运输。凭借在南美西航线（Pacific Basin 直接订舱窗口）与深圳 OOG 特种柜（欧地航线）的绝对资源优势，我们能为重点货类提供定制装载与全程保障方案。",
+          "我们专注中国至南美、加勒比、非洲及东南亚等关键贸易走廊的散杂船运输。作为多家主流散杂船东的直接订舱代理，并具备突出的超限货（OOG）与 MAFI 滚装拖车能力，可为复杂货物提供灵活且具竞争力的运输方案。",
         bodyEn:
-          "We specialize in breakbulk shipping from China to Central & South America, the Caribbean, Africa, and Southeast Asia. Leveraging West Coast South America resources and Shenzhen OOG capabilities for Europe/Mediterranean, we deliver tailored stowage and end-to-end assurance for key cargo types.",
+          "We specialize in breakbulk shipping along key trade corridors connecting China to South America, the Caribbean, Africa, and Southeast Asia. As a direct booking agent for major breakbulk carriers, alongside strong OOG (Out of Gauge) and MAFI roll-trailer capabilities, we offer versatile and competitive shipping options tailored to complex cargo needs.",
       },
       {
         index: "03",
         titleZh: "自持运力",
-        titleEn: "FLEET & OPERATIONS",
-        headlineZh: "双重赋能，保障航线稳定性",
-        headlineEn: "Dual capacity that secures route reliability",
+        titleEn: "OWNED FLEET & CAPACITY",
+        headlineZh: "双轮驱动船队运营，保障船期稳定",
+        headlineEn: "Dual-Engine Fleet Operations for Maximum Schedule Reliability",
         bodyZh:
-          "为提升航线稳定性与控力，公司投资运营两艘重型大宗散货船。结合自持运力与动态租船（OP），我们在中国 ↔ 东南亚、东南亚 ↔ 中东等大宗散货航线上实现了高频、稳定运行，业务涵盖菜粕、化肥、焦炭及钢坯等大宗物资，为全球客户提供极具竞争力的承运保障。",
+          "为确保船期稳定与运营掌控，我们自有并运营两艘干散货船。结合自有船舶与动态租船，在中国 ↔ 东南亚、东南亚 ↔ 中东航线上保持高频服务，为菜粕、化肥、焦炭、钢坯等大宗商品提供可靠运输。",
         bodyEn:
-          "To ensure route stability and operational control, IRIS SHIPPING owns and operates two heavy bulk carriers. Integrating owned assets with flexible chartering, we maintain active bulk operations across China–Southeast Asia and Southeast Asia–Middle East trade lanes, efficiently handling agricultural products, fertilizers, coke, and steel billets.",
+          "To ensure schedule stability and operational control, we own and operate two dry bulk carriers. Combining owned vessels with dynamic chartering, we maintain high-frequency service across China ↔ Southeast Asia and Southeast Asia ↔ Middle East trade lanes—delivering reliable transport for bulk commodities including meal, fertilizers, coke, and steel billets.",
       },
       {
         index: "04",
         titleZh: "全链服务",
-        titleEn: "GLOBAL NETWORK",
-        headlineZh: "端到端协同，助力客户降本增效",
-        headlineEn: "End-to-end synergy that cuts cost and complexity",
+        titleEn: "END-TO-END SERVICES",
+        headlineZh: "端到端无缝协同，优化供应链价值",
+        headlineEn: "Seamless End-to-End Synergy, Optimizing Supply Chain Value",
         bodyZh:
-          "依托多元化的业务矩阵，我们全面整合全链条资源。从货物起运到最终交付，实现全程可视与多节点协同，为不同行业客户定制最具性价比的供应链方案，简化跨境贸易流程，真正践行“服务提升品质，专业造就价值”。",
+          "依托一体化服务矩阵，我们从起运地到最终目的地统筹资源，提供全程货物可视与多节点协同，交付高性价比的定制供应链方案——简化跨境贸易，并践行核心承诺：“服务提升品质，专业造就价值。”",
         bodyEn:
-          'Integrating multimodal resources into one matrix, we craft end-to-end customized supply chain solutions. From origin to destination, we ensure complete visibility and cross-node synergy, optimizing costs and simplifying cross-border trade under our core commitment: "Service Improves Quality, Professional Creates Value."',
+          'Leveraging our integrated service matrix, we align resources from origin to final destination. We provide complete cargo visibility and multi-node coordination to deliver cost-effective, custom supply chain solutions—simplifying cross-border trade while upholding our core promise: "Service Drives Quality, Expertise Delivers Value."',
       },
     ],
   },
   services: {
-    title: "Services",
+    title: "SERVICES",
     subtitle:
-      "Break bulk, RORO, bulk chartering, OOG, air freight and supply chain — reliable one-stop solutions for global trade.",
+      "Comprehensive logistics covering Breakbulk, Ro-Ro, Bulk Chartering, OOG Containers, Air Freight, and Global Supply Chain—providing reliable and flexible one-stop solutions for cross-border trade.",
     blocks: [
       {
         id: "break-bulk",
-        title: "Break Bulk",
-        body: "IRIS Shipping specializes in ocean break-bulk transportation for unpacked, irregular and non-standard oversized cargoes. From steel products and jumbo-bag goods to steel structures, heavy-lift pieces and naked break-bulk cargo, we match vessel types and stowage plans to cargo characteristics — delivering safe, controllable and traceable cross-border moves. Our core lanes focus on South America and Africa, with highly adaptable execution for complex project requirements.",
+        title: "Breakbulk Shipping",
+        body: "Specializing in ocean breakbulk transport for unpacked and irregular cargo—including steel products, ton bags, steel structures, construction vehicles, and heavy machinery. Designed for non-standard project cargo, our core trade lanes focus on South America and Africa.",
         highlights: [
-          "Steel, jumbo bags, steel structures, heavy-lift and naked break-bulk",
-          "Built for unpacked, irregular and out-of-gauge cargo",
-          "Key routes: South America and Africa",
-          "Customized stowage, lashing and port operations",
+          "Steel products, big bags, steel structures, heavy lifts, and unpackaged breakbulk cargo",
+          "Custom-fit for unpacked, irregular, and out-of-gauge (OOG) non-standard cargo",
+          "Core trade routes: South America and Africa",
+          "Tailored stowage, lashing, securing, and port handling solutions",
         ],
         images: [
           "/images/services/detail-break-bulk-1.jpg",
-          "/images/services/detail-break-bulk-2.jpg",
+          "/images/services/detail-break-bulk-2.png",
         ],
       },
       {
         id: "roro",
-        title: "RORO Transportation",
-        body: "We provide RORO transportation for self-propelled and rollable cargoes including vehicles, construction machinery and tracked equipment. With mature RORO lane resources and experienced operations, we deliver efficient loading/unloading and stable, secure door-to-door ocean moves with dependable transit times.",
+        title: "Ro-Ro Shipping",
+        body: "We provide specialized Roll-on/Roll-off (Ro-Ro) shipping services for drivable cargo, including commercial vehicles, heavy machinery, and tracked equipment. Leveraging established Ro-Ro routes and operational expertise, we ensure efficient loading and safe transit, balancing schedule stability with cargo security.",
         highlights: [
-          "Vehicles, construction machinery and tracked equipment",
-          "Mature RORO routes and specialist operations teams",
-          "Efficient loading/unloading with secure carriage",
-          "Stable schedules and high cargo safety",
+          "Commercial vehicles, heavy construction machinery, and tracked equipment",
+          "Mature Ro-Ro route networks and professional port operations teams",
+          "Efficient loading/discharging with secure end-to-end transport",
+          "Reliable transit times and high cargo safety for cross-border fleet dispatch",
         ],
         images: [
           "/images/services/detail-roro-1.jpg",
@@ -260,12 +307,12 @@ export const en: Dictionary = {
       {
         id: "bulk-chartering",
         title: "Bulk Chartering",
-        body: "Leveraging owned vessels and quality shipowner partnerships, IRIS Shipping provides customized full-vessel and voyage chartering services for dry bulk cargoes such as ores, construction materials and grains. By flexibly matching cargo volume, schedule and voyage profile, we help customers control logistics costs while improving execution certainty.",
+        body: "Backed by our owned fleet and premier shipowner networks, we offer flexible full-charter and voyage-charter solutions for dry bulk commodities such as ores, building materials, and grains. By aligning cargo volume, vessel schedules, and voyages, we help clients optimize freight costs and ensure contract fulfillment.",
         highlights: [
-          "Owned fleet plus trusted shipowner network",
-          "Customized full-vessel / voyage charter solutions",
-          "Ideal for ores, building materials, grains and other dry bulk",
-          "Flexible volume–voyage matching for cost control",
+          "Dual assurance: Owned fleet capacity + Tier-1 shipowner partnerships",
+          "Customized full-charter (TC) and voyage-charter (VC) solutions",
+          "Tailored for dry bulk commodities including minerals, construction materials, and grains",
+          "Flexible volume and voyage matching for maximum cost control",
         ],
         images: [
           "/images/services/detail-bulk-chartering-1.jpg",
@@ -274,13 +321,13 @@ export const en: Dictionary = {
       },
       {
         id: "oog",
-        title: "OOG Special Containers",
-        body: "IRIS Shipping professionally handles out-of-gauge and overweight special-container cargoes — including over-width, over-height, over-length and overweight shipments. We manage full-process services from lashing and trucking to routing and customs support, solving complex ocean-transport challenges for special and non-standard cargo.",
+        title: "OOG & Special Containers",
+        body: "We specialize in handling out-of-gauge (OOG) containerized cargo—covering over-width, over-height, over-length, and heavy-lift shipments. Our end-to-end services include lashing/securing, drayage connection, route planning, and customs support, solving complex ocean freight challenges for non-standard cargo.",
         highlights: [
-          "Over-width / over-height / over-length / overweight cargo",
-          "Professional lashing and transport engineering",
-          "Trucking, routing and customs clearance support",
-          "One-stop solutions for special non-standard ocean freight",
+          "Over-width / Over-height / Over-length / Heavy-lift OOG containerized cargo",
+          "Professional lashing, securing, and transport scheme design",
+          "Integrated drayage, inland route planning, and customs clearance support",
+          "One-stop solution for complex non-standard maritime logistics",
         ],
         images: [
           "/images/services/detail-oog-1-v2.jpg",
@@ -290,12 +337,12 @@ export const en: Dictionary = {
       {
         id: "air-freight",
         title: "Air Freight",
-        body: "Our US dedicated line and one-stop international air freight service cover general and special cargo cross-border forwarding. Partnered with major airlines and stable channel capacity, we deliver fast transit times and controlled execution for urgent cross-border logistics needs.",
+        body: "We offer dedicated US air freight lines and comprehensive global air freight forwarding, covering both general and special cargo. By partnering with leading airlines and securing stable channel capacity, we guarantee swift transit times and controllable operations for urgent cross-border shipments.",
         highlights: [
-          "US dedicated lane and global air forwarding",
-          "General cargo and special commodities",
-          "Major airline partnerships with stable capacity",
-          "Fast transit for time-critical shipments",
+          "Dedicated US air routes & global air freight forwarding",
+          "Complete coverage for general cargo and special commodities",
+          "Direct access to tier-1 airlines with stable space allocations",
+          "Fast transit times tailored for urgent cross-border delivery needs",
         ],
         images: [
           "/images/services/detail-air-freight-2.jpg",
@@ -304,13 +351,13 @@ export const en: Dictionary = {
       },
       {
         id: "supply-chain",
-        title: "Supply Chain Service",
-        body: "We integrate ocean freight, air freight, warehousing, customs clearance, trucking and last-mile distribution into one customized international supply-chain platform. End-to-end visibility and coordinated control — from origin to delivery — help customers reduce total cost, improve efficiency and simplify cross-border trade processes.",
+        title: "Global Supply Chain Solutions",
+        body: "Integrating ocean, air, warehousing, customs clearance, trucking, and last-mile delivery, we deliver one-stop, customized international supply chain solutions. With full end-to-end visibility and multi-node synergy, we help clients reduce total logistics costs, improve operational efficiency, and simplify cross-border trade.",
         highlights: [
-          "Ocean, air, warehouse, customs, trucking and distribution in one network",
-          "End-to-end process control and milestone coordination",
-          "Industry- and cargo-specific supply-chain design",
-          "Lower cost, higher efficiency, simpler cross-border operations",
+          "Integrated Ocean / Air / Warehousing / Customs / Drayage / Delivery solutions",
+          "End-to-end pipeline visibility and multi-node operational synergy",
+          "Industry-tailored supply chain architectures based on cargo specifications",
+          "Cost reduction, efficiency enhancement, and simplified cross-border workflows",
         ],
         images: [
           "/images/services/detail-supply-chain-2.jpg",
@@ -320,9 +367,9 @@ export const en: Dictionary = {
     ],
   },
   fleet: {
-    title: "Our Fleet",
+    title: "OUR FLEET",
     subtitle:
-      "IRIS currently owns two self-operated vessels and will continue to expand its fleet scale in the future.",
+      "IRIS currently owns and operates 2 dry bulk vessels, with ongoing plans to expand fleet capacity.",
     vessels: [
       {
         name: "MV CBL SPRING",
@@ -348,14 +395,90 @@ export const en: Dictionary = {
       },
     ],
   },
+  schedule: {
+    title: "SAILING SCHEDULE",
+    subtitle:
+      "Latest Far East sailings to WCSA, ECSA, Africa, and the Caribbean. Space availability is subject to final booking confirmation.",
+    note: '*Note: "TBN" indicates Vessel To Be Named; Laycan represents estimated loading windows, subject to change based on market conditions and port rotations.',
+    columns: {
+      area: "Area",
+      vessel: "Vessel",
+      laycan: "Laycan",
+      lp: "L/P",
+      dp: "D/P",
+    },
+    viewCta: "View schedule",
+  },
   contact: {
-    title: "Contact",
-    subtitle: "Reach out for routing, capacity and project cargo solutions.",
-    addressLabel: "Address",
+    title: "CONTACT US",
+    subtitle:
+      "Get in touch for freight inquiries, vessel capacity, and tailored project cargo solutions.",
+    addressLabel: "Head Office",
     address:
       "Room 1409, Building 5A, Longguang Jiuzuan Business Center, Longhua District, Shenzhen, Guangdong 518131",
-    partnersLabel: "Partners",
-    partners: ["PACIFIC BASIN", "COSCO", "TOPSHEEN"],
+    phoneLabel: "Phone",
+    phone: "86-755-23761863",
+    emailLabel: "Email",
+    email: "mkt@irisshipping.cn",
+    wechatLabel: "WeChat",
+    wechat: "Scan to add",
+    form: {
+      title: "Leave A Message",
+      fields: {
+        name: "Name",
+        company: "Company",
+        email: "Email",
+        phone: "Phone",
+        serviceType: "Service type",
+        message: "Message",
+        captcha: "Verification",
+      },
+      placeholders: {
+        name: "",
+        company: "",
+        email: "name@company.com",
+        phone: "Mobile number",
+        message: "Cargo, routing, schedule or project requirements…",
+        captcha: "Enter the code shown",
+      },
+      phonePrefix: "+86",
+      serviceTypes: [
+        { value: "", label: "Select a service" },
+        { value: "break-bulk", label: "Break bulk" },
+        { value: "roro", label: "Ro-Ro" },
+        { value: "bulk-chartering", label: "Bulk chartering" },
+        { value: "oog", label: "OOG / special containers" },
+        { value: "air-freight", label: "Air freight" },
+        { value: "supply-chain", label: "Supply chain" },
+        { value: "other", label: "Other enquiry" },
+      ],
+      submit: "Send message",
+      submitting: "Sending…",
+      submitError: "Could not send your message. Please email mkt@irisshipping.cn or try again.",
+      successTitle: "Message received",
+      successBody:
+        "Thank you for contacting IRIS Shipping — we will reply within 24 hours.",
+      emailInvalid: "Please enter a valid email address",
+      captchaInvalid: "Incorrect verification code. Please try again.",
+      captchaRefresh: "Refresh",
+      required: "Required",
+    },
+    info: {
+      title: "Contact & Credentials",
+      wechatScanHint: "Scan to add WeChat support",
+      wechatQrAlt: "WeChat QR code",
+      badges: [
+        {
+          title: "NVOCC",
+          description: "Ministry-approved non-vessel operating carrier",
+        },
+        {
+          title: "10+ years",
+          description: "Breakbulk & project cargo expertise",
+        },
+      ],
+      responsePromise: "Response within 24h",
+    },
   },
   quote: {
     title: "Request a Quote",
@@ -389,10 +512,14 @@ export const en: Dictionary = {
       weight: "e.g., 125.5",
       volume: "e.g., 350.0",
       port: "City or Port",
+      pol: "e.g. Shenzhen, Shanghai",
+      pod: "e.g. Callao, Santos",
       remarks: "e.g., OOG dimensions, lifting points, DG class…",
       phone: "Mobile number",
       captcha: "Enter the code shown",
     },
+    portHint:
+      "Type a port name in Chinese or English, or pick from the regional suggestions below.",
     ldOptions: [
       { value: "FILO", label: "FILO (Free In / Liner Out)" },
       { value: "LIFO", label: "LIFO (Liner In / Free Out)" },
@@ -418,14 +545,25 @@ export const en: Dictionary = {
     optional: "Optional",
     submit: "Submit RFQ",
     submitting: "Submitting…",
+    submitError: "Could not send your request. Please email mkt@irisshipping.cn or try again.",
     successTitle: "Thank you!",
     successBody:
       "Our Iris Project Logistics team will contact you within 2-4 hours.",
     reset: "Submit another request",
   },
   faq: faqEn,
+  cases: casesEn,
   footer: {
-    rights: "© IRIS SHIPPING. All rights reserved.",
+    rights: "© 2026 IRIS SHIPPING. All rights reserved.",
     quickLinks: "Quick Links",
+    links: [
+      { href: "", label: "Home" },
+      { href: "about", label: "About" },
+      { href: "services", label: "Services" },
+      { href: "fleet", label: "Fleet" },
+      { href: "schedule", label: "Schedule" },
+      { href: "cases", label: "Case Studies" },
+      { href: "contact", label: "Contact" },
+    ],
   },
 };

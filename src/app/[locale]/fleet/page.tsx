@@ -17,7 +17,7 @@ export default async function FleetPage({
       <PageBanner
         title={dict.fleet.title}
         subtitle={dict.fleet.subtitle}
-        imageSrc="/images/banner3-v4.jpg"
+        imageSrc="/images/banner-fleet.jpg"
       />
 
       <section className="section-pad mx-auto max-w-6xl">

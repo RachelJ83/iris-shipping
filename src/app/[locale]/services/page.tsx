@@ -17,8 +17,7 @@ export default async function ServicesPage({
       <PageBanner
         title={dict.services.title}
         subtitle={dict.services.subtitle}
-        imageSrc="/images/banner2-v5.jpg"
-        imageClassName="object-cover object-[center_calc(50%+20px)]"
+        imageSrc="/images/banner-service.jpg"
       />
 
       <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 md:px-6 md:py-20">

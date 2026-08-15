@@ -40,7 +40,7 @@ export function FaqAccordion({ items, defaultOpenId = null }: Props) {
               aria-expanded={open}
               onClick={() => setOpenId(open ? null : item.id)}
             >
-              <span className="font-[family-name:var(--font-display)] text-base font-light leading-snug text-[var(--ulogix-deep)] md:text-lg">
+              <span className="font-[family-name:var(--font-display)] text-base font-semibold leading-snug text-[var(--ulogix-deep)] md:text-lg">
                 {item.q}
               </span>
               <span

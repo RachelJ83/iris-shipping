@@ -38,15 +38,15 @@ function AnimatedStat({ value, suffix, label }: StatItem) {
   }, [inView, value]);
 
   return (
-    <div ref={ref} className="box-counter min-w-[180px] flex-1 text-center">
+    <div ref={ref} className="box-counter min-w-0 flex-1 text-center sm:min-w-[140px]">
       <div className="box-counter-main flex items-end justify-center font-[family-name:var(--font-counter)] font-bold leading-none text-[var(--ulogix-red)]">
-        <span className="text-[52px] md:text-[70px] xl:text-[78px]">{n}</span>
-        <span className="counter-postfix mb-1 ml-1 text-[26px] md:text-[34px] xl:text-[39px]">
+        <span className="text-[44px] sm:text-[52px] md:text-[70px] xl:text-[78px]">{n}</span>
+        <span className="counter-postfix mb-1 ml-1 text-[22px] sm:text-[26px] md:text-[34px] xl:text-[39px]">
           {suffix}
         </span>
       </div>
-      <div className="mx-auto mt-4 h-0.5 w-20 bg-[var(--ulogix-red)]" />
-      <p className="box-counter-title mt-4 text-[18px] text-[#545F6B] md:text-[22px] xl:text-[26px]">
+      <div className="mx-auto mt-3 h-0.5 w-16 bg-[var(--ulogix-red)] sm:mt-4 sm:w-20" />
+      <p className="box-counter-title mt-3 text-[16px] text-[#545F6B] sm:mt-4 sm:text-[18px] md:text-[22px] xl:text-[26px]">
         {label}
       </p>
     </div>

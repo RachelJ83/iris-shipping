@@ -2,16 +2,18 @@
 
 import {
   FormEvent,
-  useCallback,
-  useEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import type { Dictionary } from "@/content/types";
+import { CaptchaField, type CaptchaHandle } from "@/components/CaptchaField";
+import { PortSuggestField } from "@/components/PortSuggestField";
+import { podGroups, polGroups } from "@/content/ports";
+import type { Dictionary, Locale } from "@/content/types";
 
 type Props = {
   copy: Dictionary["quote"];
+  locale: Locale;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.com$/i;
@@ -48,27 +50,16 @@ function Label({
   );
 }
 
-function makeCaptchaCode() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let code = "";
-  for (let i = 0; i < 4; i += 1) {
-    code += chars[Math.floor(Math.random() * chars.length)];
-  }
-  return code;
-}
-
-export function QuoteForm({ copy }: Props) {
+export function QuoteForm({ copy, locale }: Props) {
+  const captchaRef = useRef<CaptchaHandle>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">(
     "idle",
   );
+  const [submitError, setSubmitError] = useState("");
   const [email, setEmail] = useState("");
   const [emailTouched, setEmailTouched] = useState(false);
   const [readyDate, setReadyDate] = useState("");
   const [files, setFiles] = useState<File[]>([]);
-  const [captchaCode, setCaptchaCode] = useState("");
-  const [captchaInput, setCaptchaInput] = useState("");
-  const [captchaError, setCaptchaError] = useState(false);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const minDate = useMemo(() => {
@@ -78,86 +69,6 @@ export function QuoteForm({ copy }: Props) {
   }, []);
 
   const emailInvalid = emailTouched && email.length > 0 && !EMAIL_RE.test(email);
-
-  const drawCaptcha = useCallback((code: string) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const w = canvas.width;
-    const h = canvas.height;
-    // Same ink color for glyphs + noise so OCR / casual reading is harder
-    const ink = "#4b5563";
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#e8eaed";
-    ctx.fillRect(0, 0, w, h);
-
-    for (let i = 0; i < 28; i += 1) {
-      ctx.fillStyle = ink;
-      ctx.globalAlpha = 0.18 + Math.random() * 0.22;
-      ctx.beginPath();
-      ctx.arc(Math.random() * w, Math.random() * h, 0.6 + Math.random() * 1.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
-    for (let i = 0; i < 7; i += 1) {
-      ctx.strokeStyle = ink;
-      ctx.globalAlpha = 0.35 + Math.random() * 0.35;
-      ctx.lineWidth = 1 + Math.random() * 1.2;
-      ctx.beginPath();
-      ctx.moveTo(Math.random() * w, Math.random() * h);
-      ctx.bezierCurveTo(
-        Math.random() * w,
-        Math.random() * h,
-        Math.random() * w,
-        Math.random() * h,
-        Math.random() * w,
-        Math.random() * h,
-      );
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-
-    ctx.font = "bold 24px ui-sans-serif, system-ui, sans-serif";
-    ctx.textBaseline = "middle";
-    for (let i = 0; i < code.length; i += 1) {
-      const x = 16 + i * 28;
-      const y = h / 2 + (Math.random() * 10 - 5);
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate((Math.random() * 0.55 - 0.27) * Math.PI);
-      ctx.fillStyle = ink;
-      ctx.globalAlpha = 0.75 + Math.random() * 0.25;
-      ctx.fillText(code[i], 0, 0);
-      ctx.restore();
-    }
-    ctx.globalAlpha = 1;
-
-    // Overlay more same-color strokes across the glyphs
-    for (let i = 0; i < 3; i += 1) {
-      ctx.strokeStyle = ink;
-      ctx.globalAlpha = 0.45;
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.moveTo(4, Math.random() * h);
-      ctx.lineTo(w - 4, Math.random() * h);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }, []);
-
-  const refreshCaptcha = useCallback(() => {
-    const code = makeCaptchaCode();
-    setCaptchaCode(code);
-    setCaptchaInput("");
-    setCaptchaError(false);
-    requestAnimationFrame(() => drawCaptcha(code));
-  }, [drawCaptcha]);
-
-  useEffect(() => {
-    refreshCaptcha();
-  }, [refreshCaptcha]);
 
   function onFilesSelected(list: FileList | null) {
     if (!list?.length) return;
@@ -171,19 +82,31 @@ export function QuoteForm({ copy }: Props) {
     if (fileInputRef.current) fileInputRef.current.value = "";
   }
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     setEmailTouched(true);
+    setSubmitError("");
     if (!EMAIL_RE.test(email)) return;
     if (!form.reportValidity()) return;
-    if (captchaInput.trim().toUpperCase() !== captchaCode) {
-      setCaptchaError(true);
-      refreshCaptcha();
-      return;
+    if (!captchaRef.current?.validate()) return;
+
+    const payload = new FormData(form);
+    payload.set("kind", "quote");
+    payload.set("email", email);
+    for (const file of files) {
+      payload.append("files", file);
     }
+
     setStatus("submitting");
-    window.setTimeout(() => setStatus("success"), 450);
+    try {
+      const res = await fetch("/api/inquiry", { method: "POST", body: payload });
+      if (!res.ok) throw new Error("send_failed");
+      setStatus("success");
+    } catch {
+      setStatus("idle");
+      setSubmitError(copy.submitError);
+    }
   }
 
   if (status === "success") {
@@ -209,7 +132,7 @@ export function QuoteForm({ copy }: Props) {
             setEmailTouched(false);
             setReadyDate("");
             setFiles([]);
-            refreshCaptcha();
+            captchaRef.current?.reset();
           }}
           className="mt-8 inline-flex bg-[var(--ulogix-deep)] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-[var(--ulogix-red)]"
         >
@@ -297,8 +220,8 @@ export function QuoteForm({ copy }: Props) {
           </span>
           {copy.sections.cargo}
         </legend>
-        <div className="grid gap-5 md:grid-cols-2">
-          <div className="md:col-span-2">
+        <div className="space-y-5">
+          <div>
             <Label htmlFor="cargo" required>
               {copy.fields.cargo}
             </Label>
@@ -310,110 +233,78 @@ export function QuoteForm({ copy }: Props) {
               className={fieldClass}
             />
           </div>
-          <div>
-            <Label htmlFor="quantity" required>
-              {copy.fields.quantity}
-            </Label>
-            <input
-              id="quantity"
-              name="quantity"
-              type="number"
-              min={1}
-              step={1}
-              required
-              placeholder={copy.placeholders.quantity}
-              className={fieldClass}
-            />
+          <div className="grid gap-5 sm:grid-cols-3">
+            <div>
+              <Label htmlFor="quantity" required>
+                {copy.fields.quantity}
+              </Label>
+              <input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min={1}
+                step={1}
+                required
+                placeholder={copy.placeholders.quantity}
+                className={fieldClass}
+              />
+            </div>
+            <div>
+              <Label htmlFor="weight" required>
+                {copy.fields.weight}
+              </Label>
+              <input
+                id="weight"
+                name="weight"
+                type="number"
+                min={0}
+                step="0.01"
+                required
+                placeholder={copy.placeholders.weight}
+                className={fieldClass}
+              />
+            </div>
+            <div>
+              <Label htmlFor="volume" required>
+                {copy.fields.volume}
+              </Label>
+              <input
+                id="volume"
+                name="volume"
+                type="number"
+                min={0}
+                step="0.01"
+                required
+                placeholder={copy.placeholders.volume}
+                className={fieldClass}
+              />
+            </div>
           </div>
-          <div>
-            <Label htmlFor="weight" required>
-              {copy.fields.weight}
-            </Label>
-            <input
-              id="weight"
-              name="weight"
-              type="number"
-              min={0}
-              step="0.01"
-              required
-              placeholder={copy.placeholders.weight}
-              className={fieldClass}
-            />
-          </div>
-          <div>
-            <Label htmlFor="volume" required>
-              {copy.fields.volume}
-            </Label>
-            <input
-              id="volume"
-              name="volume"
-              type="number"
-              min={0}
-              step="0.01"
-              required
-              placeholder={copy.placeholders.volume}
-              className={fieldClass}
-            />
-          </div>
-          <div>
-            <Label htmlFor="pol" required>
-              {copy.fields.pol}
-            </Label>
-            <input
+          <div className="grid gap-5 sm:grid-cols-2">
+            <PortSuggestField
               id="pol"
               name="pol"
-              list="quote-port-suggestions"
+              label={copy.fields.pol}
               required
-              placeholder={copy.placeholders.port}
+              placeholder={copy.placeholders.pol}
+              hint={copy.portHint}
+              groups={polGroups}
+              locale={locale}
               className={fieldClass}
-              autoComplete="off"
+            />
+            <PortSuggestField
+              id="pod"
+              name="pod"
+              label={copy.fields.pod}
+              required
+              placeholder={copy.placeholders.pod}
+              hint={copy.portHint}
+              groups={podGroups}
+              locale={locale}
+              className={fieldClass}
             />
           </div>
           <div>
-            <Label htmlFor="pod" required>
-              {copy.fields.pod}
-            </Label>
-            <input
-              id="pod"
-              name="pod"
-              list="quote-port-suggestions"
-              required
-              placeholder={copy.placeholders.port}
-              className={fieldClass}
-              autoComplete="off"
-            />
-          </div>
-          <datalist id="quote-port-suggestions">
-            {[
-              "Shanghai / 上海",
-              "Ningbo / 宁波",
-              "Qingdao / 青岛",
-              "Tianjin / 天津",
-              "Guangzhou / 广州",
-              "Shenzhen / 深圳",
-              "Xiamen / 厦门",
-              "Dalian / 大连",
-              "Singapore",
-              "Busan",
-              "Rotterdam",
-              "Hamburg",
-              "Antwerp",
-              "Callao",
-              "Guayaquil",
-              "Santos",
-              "Buenos Aires",
-              "Lagos",
-              "Tema",
-              "Durban",
-              "Jakarta",
-              "Ho Chi Minh",
-              "Bangkok",
-              "Dubai / Jebel Ali",
-            ].map((port) => (
-              <option key={port} value={port} />
-            ))}
-          </datalist>
-          <div className="md:col-span-2">
             <p className="text-sm font-medium text-[var(--iris-ink)]">
               {copy.fields.ldTerm}
               <span className="ml-0.5 text-[var(--ulogix-red)]" aria-hidden>
@@ -537,45 +428,15 @@ export function QuoteForm({ copy }: Props) {
 
       {/* Submit */}
       <div className="space-y-5 border-t border-[var(--iris-navy)]/10 pt-6">
-        <div>
-          <Label htmlFor="captcha" required>
-            {copy.fields.captcha}
-          </Label>
-          <div className="mt-1.5 flex flex-wrap items-center gap-3">
-            <input
-              id="captcha"
-              name="captcha"
-              required
-              value={captchaInput}
-              onChange={(e) => {
-                setCaptchaInput(e.target.value);
-                setCaptchaError(false);
-              }}
-              placeholder={copy.placeholders.captcha}
-              autoComplete="off"
-              className="w-40 rounded-md border border-[var(--iris-navy)]/15 bg-white px-3.5 py-2.5 text-sm text-[var(--iris-ink)] outline-none placeholder:text-[var(--iris-steel)] focus:border-[var(--ulogix-red)] focus:ring-2 focus:ring-[var(--ulogix-red)]/15"
-            />
-            <canvas
-              ref={canvasRef}
-              width={128}
-              height={44}
-              className="rounded-md border border-[var(--iris-navy)]/10"
-              aria-hidden
-            />
-            <button
-              type="button"
-              onClick={refreshCaptcha}
-              className="text-xs font-medium text-[var(--iris-steel)] underline-offset-2 hover:text-[var(--ulogix-red)] hover:underline"
-            >
-              {copy.captchaRefresh}
-            </button>
-          </div>
-          {captchaError ? (
-            <p className="mt-1.5 text-xs text-[var(--iris-steel)]">
-              {copy.captchaInvalid}
-            </p>
-          ) : null}
-        </div>
+        <CaptchaField
+          ref={captchaRef}
+          copy={{
+            label: copy.fields.captcha,
+            placeholder: copy.placeholders.captcha,
+            refresh: copy.captchaRefresh,
+            invalid: copy.captchaInvalid,
+          }}
+        />
 
         <div className="flex flex-wrap items-center gap-4">
           <button
@@ -589,6 +450,9 @@ export function QuoteForm({ copy }: Props) {
             <span className="text-[var(--ulogix-red)]">*</span> {copy.required}
           </p>
         </div>
+        {submitError ? (
+          <p className="text-sm text-[var(--ulogix-red)]">{submitError}</p>
+        ) : null}
 
         <p className="text-xs leading-relaxed text-[var(--iris-steel)]">
           {copy.privacy}
