@@ -142,7 +142,7 @@ export type Dictionary = {
     heroSlides: string[];
     stats: { value: string; label: string }[];
     cargoTypes: { id: string; label: string; image: string }[];
-    fleetVessels: { dwt: string; name: string }[];
+    fleetVessels: { dwt: string; name: string; shipClass: string }[];
     supplyLinks: { id: string; label: string; image?: string }[];
     sections: {
       index: string;
@@ -288,6 +288,8 @@ export type Dictionary = {
   cases: CasesSection;
   footer: {
     rights: string;
+    /** ICP 备案号，如 粤ICP备xxxxxxxx号 */
+    icpBeian?: string;
     quickLinks: string;
     /** Footer-only links (may include pages not in top nav) */
     links: NavItem[];

@@ -1,7 +1,21 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/PageBanner";
-import { scheduleAreas } from "@/content/schedule";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { getScheduleAreas } from "@/lib/schedule-store";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) return {};
+  return buildPageMetadata(raw, "schedule");
+}
 
 export default async function SchedulePage({
   params,
@@ -12,6 +26,7 @@ export default async function SchedulePage({
   if (!isLocale(raw)) notFound();
   const dict = getDictionary(raw);
   const copy = dict.schedule;
+  const scheduleAreas = await getScheduleAreas();
 
   return (
     <>
@@ -22,9 +37,11 @@ export default async function SchedulePage({
       />
 
       <section className="section-pad mx-auto max-w-6xl">
-        <p className="mb-8 max-w-3xl text-sm leading-relaxed text-[var(--ulogix-muted)] md:text-base">
-          {copy.note}
-        </p>
+        {copy.note ? (
+          <p className="mb-8 max-w-3xl text-sm leading-relaxed text-[var(--ulogix-muted)] md:text-base">
+            {copy.note}
+          </p>
+        ) : null}
 
         <div className="space-y-10">
           {scheduleAreas.map((block) => (

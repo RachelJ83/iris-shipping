@@ -11,17 +11,17 @@ export const faqEn: FaqSection = {
     {
       id: "q01",
       q: "Which international trade routes are currently covered by IRIS Project Logistics?",
-      a: "We specialize in breakbulk and OOG (Out of Gauge) project logistics. Our core advantages include breakbulk shipping routes to the Four West Coast South America countries, West Africa, and South Africa. Additionally, we provide high-quality special container services (Open Top, Flat Rack, etc.) originating from Shenzhen to European and Mediterranean ports.",
+      a: "IRIS Shipping core advantages include breakbulk shipping routes to the Four West Coast South America countries, West Africa, and South Africa. Additionally, we provide high-quality special container services (Open Top, Flat Rack, etc.) originating from Shenzhen to European and Mediterranean ports.",
     },
     {
       id: "q02",
       q: "How are breakbulk freight rates calculated, and what hidden costs should we watch out for?",
-      a: "Breakbulk freight is charged per Revenue Ton (W/M)—calculated based on whichever is greater between actual volume (CBM) or weight (MT), rather than total package dimensions alone. To prevent hidden fees, our quotes clearly define Free In/Out and Liner Terms (such as FLT, FIO), specifying the exact division of responsibilities for loading, discharge, and lashing/securing. We also provide a fully transparent fee breakdown covering local port surcharges and terminal handling fees.",
+      a: "The freight of breakbulk is calculated on a W/M (Weight or Measure) basis, based on the greater of the actual volume (CBM) or weight (MT). To avoid hidden costs, our quotes clearly specify loading, discharging, and lashing responsibilities under the agreed terms (e.g., FLT, FIO).\n\nPlease note: Ocean freight excludes port miscellaneous charges. Kindly specify if you need port charges at the port of loading included when requesting a quote.",
     },
     {
       id: "q03",
-      q: "Since breakbulk vessels don't follow fixed liner schedules, how do you ensure our cargo ships on time?",
-      a: "Breakbulk shipping is governed by a Laycan (Laying Days and Cancelling Date) window, typically spanning around 10 days. Leveraging strong shipowner relations, IRIS locks in your space and manages every step—from port delivery schedules to tallying and cargo loading supervision. As long as your cargo dimensions are accurate and arrive at the port on schedule, we guarantee a smooth loading process.",
+      q: "The sailing schedule of breakbulk is not fixed liner service. How to ensure cargoes ship on time?",
+      a: "Breakbulk vessels operate under a Laycan (Laydays and Cancelling), with a typical loading window of approximately 10 days. Through our close partnerships with shipowners, IRIS Shipping secures your cargo space and oversees the entire process, including cargo delivery planning, tallying, and loading supervision. As long as the cargo dimensions are accurate and the cargo arrives at the port on schedule, we can guarantee a smooth loading operation.",
     },
     {
       id: "q04",
@@ -31,7 +31,7 @@ export const faqEn: FaqSection = {
     {
       id: "q05",
       q: "Why are loading ports for South America Westbound routes usually located in North China?",
-      a: "North and Northeast China boast a strong industrial manufacturing base, providing robust cargo support for South American routes. Ports in this region serve as convenient gateways for exporting steel, heavy equipment, commercial vehicles, steel structures, auto parts, and industrial chemicals from the Beijing-Tianjin-Hebei and Northeast hinterlands. This cargo aggregation gives North China ports a distinct advantage in vessel allocation and schedule stability.",
+      a: "A robust manufacturing base in North and Northeast China provides a steady cargo supply for our South America routes. Serving as a convenient gateway for the Beijing-Tianjin-Hebei region and the Northeast hinterland, these ports facilitate the export of steel, heavy equipment, commercial vehicles, steel structures, auto parts, and industrial chemicals. This high cargo concentration gives North China ports a distinct advantage in securing vessel space and maintaining schedule stability.",
     },
   ],
 };

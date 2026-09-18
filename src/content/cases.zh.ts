@@ -1,9 +1,9 @@
 import type { CasesSection } from "./types";
 
 export const casesZh: CasesSection = {
-  title: "业务动态",
+  title: "精选案例",
   subtitle: "精选运输案例，持续服务核心航线与项目货需求。",
-  homeTitle: "业务动态",
+  homeTitle: "精选案例",
   labels: {
     date: "时间",
     route: "装卸港",

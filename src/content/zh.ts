@@ -17,7 +17,7 @@ export const zh: Dictionary = {
     { href: "", label: "首页" },
     { href: "about", label: "关于我们" },
     { href: "services", label: "业务服务" },
-    { href: "fleet", label: "自有船队" },
+    { href: "fleet", label: "船舶投资" },
     { href: "schedule", label: "船期" },
     { href: "contact", label: "联系我们" },
   ],
@@ -44,7 +44,7 @@ export const zh: Dictionary = {
         title: "千钧易举，一路坦途",
         subtitle:
           "您值得信赖的全球重件设备、大件散货与高难度工程项目海运合作伙伴。",
-        tags: ["极限承载能力", "100% 货物安全保障", "定制化重件吊装方案"],
+        tags: ["举重若轻", "服务至上", "专业方案"],
         // Mobile portrait crop: shift focus so the whale sits more to the left
         objectPosition: "68% 48%",
       },
@@ -61,7 +61,7 @@ export const zh: Dictionary = {
         alt: "货轮与飞机投影·海空联运",
         title: "连接世界，共筑未来",
         subtitle:
-          "融合海运散货、航空急件与重件工程物流，构建无缝衔接的全球端到端服务网络。",
+          "从海运散杂，重大件运输至航空急件，构建无缝衔接的立体的全球服务体系。",
         tags: ["海空多式联运", "全球门到门履约", "定制化工程物流"],
       },
     ],
@@ -140,7 +140,7 @@ export const zh: Dictionary = {
         id: "sea",
         origin: "华南",
         destination: "东南亚",
-        summary: "航次租船灵活匹配货量与船期，服务区域干散货与项目需求。",
+        summary: "航次租船灵活匹配货量与船期，与项目需求。",
         tags: ["航次租船", "干散货"],
         from: { x: 74.2, y: 27.0 },
         to: { x: 76.5, y: 37 },
@@ -149,26 +149,26 @@ export const zh: Dictionary = {
         id: "eu-med",
         origin: "深圳",
         destination: "欧地航线",
-        summary: "OOG 特种柜与超限货出运欧洲 / 地中海，提供加固与路径方案。",
+        summary: "OOG特种柜，欧地方向价格优势明显，同时提供加固和陆运服务。",
         tags: ["OOG", "特种柜"],
         from: { x: 74.2, y: 27.0 },
         to: { x: 53, y: 23 },
       },
     ],
     viewScheduleCta: "查看船期",
-    fleetPreviewTitle: "自有船队",
+    fleetPreviewTitle: "船舶投资",
     fleetPreviewBody:
-      "目前自有船舶 2 艘：Supramax 53,378 DWT 与 Kamsarmax 82,612 DWT，并将持续扩大船队规模。",
+      "目前自有船舶 2 艘：MV. CBL SPRING（53,378 DWT）与 MV. CBL SUMMER（82,612 DWT），并将持续扩大船队规模。",
     partnersTitle: "合作伙伴",
     emergingTitle: "新兴板块",
     emergingBody:
       "国际散货租船运输是我们近年重点发展的业务板块，已在中国至东南亚、东南亚至中国/中东等航线稳定开展业务。",
-    opportunityTitle: "以自有船队与综合物流，加速您的全球拓展",
+    opportunityTitle: "丰富和专业的物流解决方案，助力您的全球拓展",
     opportunityBody:
       "高效通达全球，筑牢跨境贸易物流通路。凭借自持运力与丰富实操经验，我们致力于为您的全球业务拓展保驾护航。",
     stats: [
       { value: 10, suffix: "+", label: "专业经验" },
-      { value: 30, suffix: "mln+", label: "货运吨位" },
+      { value: 150, suffix: "万+ W/M", label: "年度货量" },
       { value: 200, suffix: "+", label: "全球合作伙伴" },
     ],
   },
@@ -176,7 +176,7 @@ export const zh: Dictionary = {
     title: "关于我们",
     intro: "通达远洋，承载全球大宗与重型物流使命",
     heroSlides: [
-      "/images/about-main1.jpg",
+      "/images/about-main1-v2.jpg",
       "/images/about-main2.jpg",
       "/images/about-main3.jpg",
     ],
@@ -187,14 +187,14 @@ export const zh: Dictionary = {
       { value: "4+", label: "核心贸易航线" },
     ],
     cargoTypes: [
-      { id: "steel", label: "钢材产品", image: "/images/about-steel.jpg" },
-      { id: "machinery", label: "工程机械", image: "/images/about-machine.jpg" },
+      { id: "steel", label: "钢材产品", image: "/images/about-steel-v2.jpg" },
+      { id: "machinery", label: "工程机械", image: "/images/about-machine-v2.jpg" },
       { id: "commercial-vehicle", label: "商用车辆", image: "/images/about-vehicle.jpg" },
       { id: "project", label: "项目大件", image: "/images/about-large.jpg" },
     ],
     fleetVessels: [
-      { dwt: "53,378 DWT", name: "Supramax" },
-      { dwt: "82,612 DWT", name: "Kamsarmax" },
+      { dwt: "53,378 DWT", name: "MV. CBL SPRING", shipClass: "Supramax" },
+      { dwt: "82,612 DWT", name: "MV. CBL SUMMER", shipClass: "Kamsarmax" },
     ],
     supplyLinks: [
       { id: "ocean", label: "海运", image: "/images/about-sea.jpg" },
@@ -209,12 +209,12 @@ export const zh: Dictionary = {
         index: "01",
         titleZh: "品牌概述",
         titleEn: "BRAND OVERVIEW",
-        headlineZh: "全球视野，综合海运卓越",
-        headlineEn: "Global Vision, Integrated Ocean Shipping Excellence",
+        headlineZh: "全球视野，通达四海",
+        headlineEn: "Global Vision, Shipping Excellence",
         bodyZh:
           "艾瑞斯航运深耕海运十余年，已成为领先的综合物流服务商。依托坚实的资产实力与灵活的运力配置，我们提供覆盖散杂货运输、OOG 特种柜、船舶租用及全球供应链管理的端到端解决方案。",
         bodyEn:
-          "With over a decade of maritime expertise, IRIS Shipping has established itself as a premier integrated logistics provider. Backed by robust asset strength and flexible fleet capacity, we deliver end-to-end solutions spanning breakbulk transport, OOG special containers, vessel chartering, and global supply chain management.",
+          "With over a decade of profound expertise in the maritime industry, IRIS Shipping has established itself as a leading comprehensive logistics service provider. Backed by solid asset strength and flexible fleet allocation, we deliver end-to-end solutions encompassing breakbulk transportation, OOG (Out of Gauge) special containers, vessel chartering, and global supply chain management.",
       },
       {
         index: "02",
@@ -223,20 +223,20 @@ export const zh: Dictionary = {
         headlineZh: "深耕战略航线，精通特种货物",
         headlineEn: "Specialized Cargo Expertise Across Strategic Trade Routes",
         bodyZh:
-          "我们专注中国至南美、加勒比、非洲及东南亚等关键贸易走廊的散杂船运输。作为多家主流散杂船东的直接订舱代理，并具备突出的超限货（OOG）与 MAFI 滚装拖车能力，可为复杂货物提供灵活且具竞争力的运输方案。",
+          "我们专注中国至南美、加勒比、非洲及东南亚等关键贸易走廊的散杂船运输。多家主流散杂船东的直接订舱代理，同时也提供特种柜（欧地线），滚装和 MAFI 的国际运输服务，可为各类件适配货物提供灵活且具竞争力的运输方案。",
         bodyEn:
-          "We specialize in breakbulk shipping along key trade corridors connecting China to South America, the Caribbean, Africa, and Southeast Asia. As a direct booking agent for major breakbulk carriers, alongside strong OOG (Out of Gauge) and MAFI roll-trailer capabilities, we offer versatile and competitive shipping options tailored to complex cargo needs.",
+          "Specializing in breakbulk shipping along key trade corridors connecting China to South America, the Caribbean, West and Southeast Asia. Direct booking agent for major breakbulk carriers, we also provide special-container services (Europe / Mediterranean), Ro-Ro and MAFI international transport—flexible, competitive options for a wide range of cargo.",
       },
       {
         index: "03",
-        titleZh: "自持运力",
-        titleEn: "OWNED FLEET & CAPACITY",
-        headlineZh: "双轮驱动船队运营，保障船期稳定",
-        headlineEn: "Dual-Engine Fleet Operations for Maximum Schedule Reliability",
+        titleZh: "船舶投资",
+        titleEn: "VESSEL INVESTMENT",
+        headlineZh: "顺应市场发展趋势，抢抓行业发展机遇",
+        headlineEn: "Embracing Market Trends, Seizing Industry Opportunities",
         bodyZh:
-          "为确保船期稳定与运营掌控，我们自有并运营两艘干散货船。结合自有船舶与动态租船，在中国 ↔ 东南亚、东南亚 ↔ 中东航线上保持高频服务，为菜粕、化肥、焦炭、钢坯等大宗商品提供可靠运输。",
+          "立足长远发展规划，艾瑞斯航运在稳固现有核心业务的基础上，积极拓展全新业务板块，持续优化发展布局，逐步完善多元化经营结构。通过各业务板块资源互补、协同赋能，不断提升综合服务能力与市场抗风险能力，培育新的增长动能，构建更加稳健、可持续的发展格局，为客户提供更全面的物流解决方案，推动企业迈向高质量发展新阶段。",
         bodyEn:
-          "To ensure schedule stability and operational control, we own and operate two dry bulk carriers. Combining owned vessels with dynamic chartering, we maintain high-frequency service across China ↔ Southeast Asia and Southeast Asia ↔ Middle East trade lanes—delivering reliable transport for bulk commodities including meal, fertilizers, coke, and steel billets.",
+          "Capitalizing on market trends and industry opportunities, IRIS Shipping is expanding our core operations into new business sectors. Guided by a long-term vision, we are building a diversified structure that fosters synergy and resource sharing across our operations. This strategic approach enhances our service capabilities and market resilience, creating new growth drivers and a sustainable business framework. Through these efforts, we are delivering more comprehensive logistics solutions to our clients and advancing toward a new stage of high-quality development.",
       },
       {
         index: "04",
@@ -247,24 +247,23 @@ export const zh: Dictionary = {
         bodyZh:
           "依托一体化服务矩阵，我们从起运地到最终目的地统筹资源，提供全程货物可视与多节点协同，交付高性价比的定制供应链方案——简化跨境贸易，并践行核心承诺：“服务提升品质，专业造就价值。”",
         bodyEn:
-          'Leveraging our integrated service matrix, we align resources from origin to final destination. We provide complete cargo visibility and multi-node coordination to deliver cost-effective, custom supply chain solutions—simplifying cross-border trade while upholding our core promise: "Service Drives Quality, Expertise Delivers Value."',
+          'Leveraging our integrated service matrix, we align resources from origin to final destination. We provide complete cargo visibility and multi-node coordination to deliver cost-effective, custom supply chain solutions—simplifying cross-border trade while upholding our core promise: "SERVICE IMPROVES QUALITY, PROFESSIONAL CREATES VALUE."',
       },
     ],
   },
   services: {
     title: "业务服务",
     subtitle:
-      "覆盖散杂船、滚装船、散货租船、特种柜、空运与国际供应链，为跨境贸易提供可靠、灵活的一站式物流方案。",
+      "覆盖散杂船、滚装船、散货租船、特种柜、空运与国际供应链，助力中国制造，为客户提供灵活、经济、可靠的一站式物流方案。",
     blocks: [
       {
         id: "break-bulk",
         title: "散杂船运输",
-        body: "专注无包装、不规则货物的远洋散杂运输，覆盖钢材、吨袋、钢结构、工程车辆与重大件。面向非标项目货，核心航线聚焦南美与非洲。",
+        body: "专注远洋散杂运输，覆盖钢材、吨袋、钢结构、工程车辆与重大件。面向非标项目货，核心航线聚焦南美与非洲。",
         highlights: [
           "钢材、吨袋、钢结构、重大件及裸装散杂货",
-          "适配无包装、不规则与超限（OOG）非标货物",
+          "适配不规则与超限尺寸非标货物",
           "核心航线：南美、非洲",
-          "定制积载、绑扎加固与港口操作方案",
         ],
         images: [
           "/images/services/detail-break-bulk-1.jpg",
@@ -274,22 +273,22 @@ export const zh: Dictionary = {
       {
         id: "roro",
         title: "滚装运输",
-        body: "我们为可自行驶入的货物提供专业滚装（Ro-Ro）运输，覆盖商用车辆、重型工程机械与履带式设备。依托成熟滚装航线与操作经验，实现高效装船与安全过境，兼顾船期稳定与货物安全。",
+        body: "依靠成熟滚装航线与操作经验，为可自行类的货物提供专业滚装（Ro-Ro）运输，覆盖商业车辆、重型工程机械与履带式设备。同时为无动力的超长/超重的设备和机械提供MAFI（MAFI TRAILER）运输方案。满足安全高效，保障船期，目的港无重吊船的高价值货物的运输要求。",
         highlights: [
-          "商用车辆、重型工程机械与履带式设备",
+          "商用车辆、重型工程机械与履带式设备，超长/超重设备",
+          "船期准确、航程有保证、停靠专用码头，不压港",
           "成熟滚装航线网络与专业港口操作团队",
-          "高效装卸，全程稳妥运输",
-          "时效可靠、安全性高，适配跨境车队调拨",
+          "高效装卸，船期稳定",
         ],
         images: [
-          "/images/services/detail-roro-1.jpg",
-          "/images/services/detail-roro-2.jpg",
+          "/images/services/detail-roro-1-v2.jpg",
+          "/images/services/detail-roro-2-v2.jpg",
         ],
       },
       {
         id: "bulk-chartering",
         title: "散货租船",
-        body: "依托自有船队与一线船东网络，我们为矿石、建材、粮食等干散货提供灵活的期租（TC）与航次租船（VC）方案。通过匹配货量、船期与航次，帮助客户优化运费成本并保障合同履约。",
+        body: "依托对航运市场的熟悉与了解，结合庞大的船东与经纪人网络，在中国往返东南亚、东南亚至中东航线上保持高频服务，为化肥、焦炭、钢坯、菜粕等大宗商品提供可靠运输。",
         highlights: [
           "双重保障：自有运力 + 一线船东合作",
           "定制化期租（TC）与航次租船（VC）方案",
@@ -297,19 +296,18 @@ export const zh: Dictionary = {
           "货量与航次灵活匹配，强化成本控制",
         ],
         images: [
-          "/images/services/detail-bulk-chartering-1.jpg",
-          "/images/services/detail-bulk-chartering-2.jpg",
+          "/images/services/detail-bulk-chartering-2-v2.jpg",
+          "/images/services/detail-bulk-chartering-1-v2.jpg",
         ],
       },
       {
         id: "oog",
         title: "OOG 特种柜",
-        body: "我们专注超限（OOG）集装箱货物，覆盖超宽、超高、超长与重大件。端到端服务包括绑扎加固、拖车衔接、路线规划与清关支持，解决非标货物的复杂海运难题。",
+        body: "超限（OOG）的集装箱货物，覆盖超宽、超高、超长。除了海运，艾瑞斯还能提供包括绑扎加固、拖车衔接、路线规划与清关支持，解决非标货物的复杂难题。",
         highlights: [
           "超宽 / 超高 / 超长 / 重大件 OOG 集装箱货物",
           "专业绑扎加固与运输方案设计",
           "拖车衔接、内陆路线规划与清关配套",
-          "一站式解决复杂非标海运物流",
         ],
         images: [
           "/images/services/detail-oog-1-v2.jpg",
@@ -319,7 +317,7 @@ export const zh: Dictionary = {
       {
         id: "air-freight",
         title: "空运",
-        body: "我们提供美国空运专线及全球空运代理，覆盖普货与特种货物。通过对接主流航司并锁定稳定舱位，保障紧急跨境货物的快捷时效与可控操作。",
+        body: "美国空运专线及全球空运代理，覆盖普货与特种货物。通过对接主流航司并锁定稳定舱位，保障紧急跨境货物的快捷时效与可控操作。",
         highlights: [
           "美国空运专线与全球空运代理",
           "覆盖普货与特种货品",
@@ -333,7 +331,7 @@ export const zh: Dictionary = {
       },
       {
         id: "supply-chain",
-        title: "全球供应链解决方案",
+        title: "全球供应链",
         body: "整合海运、空运、仓储、报关、陆运与末端配送，提供一站式定制化国际供应链方案。凭借全程可视与多节点协同，帮助客户降低综合物流成本、提升运营效率，并简化跨境贸易流程。",
         highlights: [
           "海运 / 空运 / 仓储 / 报关 / 拖车 / 配送一体化",
@@ -349,8 +347,9 @@ export const zh: Dictionary = {
     ],
   },
   fleet: {
-    title: "自有船队",
-    subtitle: "目前艾瑞斯自有船 2 艘，未来会继续扩大船队规模。",
+    title: "船舶投资",
+    subtitle:
+      "截至目前，艾瑞斯航运投资运营两艘散货船，分别是 MV CBL SPRING (Supramax / 53378DWT) 和 MV CBL SUMMER (Kamsarmax / 82612DWT)。未来，我们将会逐步扩大船队规模，在航运市场中扮演更重要的角色。",
     vessels: [
       {
         name: "MV CBL SPRING",
@@ -379,7 +378,7 @@ export const zh: Dictionary = {
   schedule: {
     title: "船期表",
     subtitle: "远东至南美西/东岸、非洲与加勒比近期船期一览，实际舱位以询价确认为准。",
-    note: "船名 TBN 表示待定；Laycan 为预计受载窗口，可能随市场与挂港调整。",
+    note: "",
     columns: {
       area: "Area",
       vessel: "Vessel",
@@ -394,13 +393,13 @@ export const zh: Dictionary = {
     subtitle: "欢迎垂询航线、运力与项目运输方案。",
     addressLabel: "总部地址",
     address:
-      "广东省深圳市龙华区龙光玖钻商务中心 5A-1409 室 518131",
+      "广东省深圳市龙华区龙光玖钻商务中心 5A-1409 室",
     phoneLabel: "官方电话",
     phone: "86-755-23761863",
     emailLabel: "官方邮箱",
     email: "mkt@irisshipping.cn",
-    wechatLabel: "微信客服",
-    wechat: "",
+    wechatLabel: "",
+    wechat: "微信公众号",
     form: {
       title: "在线留言",
       fields: {
@@ -443,8 +442,8 @@ export const zh: Dictionary = {
     },
     info: {
       title: "联系信息与资质",
-      wechatScanHint: "扫码添加微信客服",
-      wechatQrAlt: "微信客服二维码",
+      wechatScanHint: "敬请关注公众号",
+      wechatQrAlt: "公众号二维码",
       badges: [
         {
           title: "NVOCC",
@@ -527,14 +526,15 @@ export const zh: Dictionary = {
   cases: casesZh,
   footer: {
     rights: "© 2026 艾瑞斯航运 IRIS SHIPPING. All rights reserved.",
+    icpBeian: "粤ICP备2026136000号",
     quickLinks: "快速链接",
     links: [
       { href: "", label: "首页" },
       { href: "about", label: "关于我们" },
       { href: "services", label: "业务服务" },
-      { href: "fleet", label: "自有船队" },
+      { href: "fleet", label: "船舶投资" },
       { href: "schedule", label: "船期" },
-      { href: "cases", label: "业务动态" },
+      { href: "cases", label: "精选案例" },
       { href: "contact", label: "联系我们" },
     ],
   },

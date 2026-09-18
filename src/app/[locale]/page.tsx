@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AboutCollage } from "@/components/AboutCollage";
 import { CasesMarquee } from "@/components/CasesMarquee";
@@ -11,11 +12,34 @@ import { RoutesMap } from "@/components/RoutesMap";
 import { ServicesShowcase } from "@/components/ServicesShowcase";
 import { TextArrowLink } from "@/components/TextArrowLink";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
+import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) return {};
+  return buildPageMetadata(raw, "home");
+}
 
 const partnerLogos = [
-  { name: "Pacific Basin", src: "/images/partners/pacific-basin.png" },
-  { name: "COSCO SHIPPING", src: "/images/partners/cosco.png" },
-  { name: "TOPSKEEN", src: "/images/partners/topskeen.png" },
+  { name: "FEDNAV", src: "/images/partners/logo-1.png" },
+  { name: "宏达航运", src: "/images/partners/logo-2.png" },
+  { name: "CLIPPER", src: "/images/partners/logo-3.png" },
+  { name: "CHINALAND SHIPPING", src: "/images/partners/logo-4.png" },
+  { name: "春安航运", src: "/images/partners/logo-5.png" },
+  { name: "SEAGO", src: "/images/partners/logo-6.png" },
+  { name: "ASA", src: "/images/partners/logo-7.png" },
+  { name: "启航海运", src: "/images/partners/logo-8.png", large: true },
+  { name: "ACE", src: "/images/partners/logo-9.jpg", large: true },
+  { name: "Partner 10", src: "/images/partners/logo-10.jpg", large: true },
+  { name: "南京远洋", src: "/images/partners/logo-11.png" },
+  { name: "龙腾海运", src: "/images/partners/logo-12.jpg", large: true },
+  { name: "Pacific Basin", src: "/images/partners/pacific-basin.png", large: true },
+  { name: "COSCO SHIPPING", src: "/images/partners/cosco.png", large: true },
+  { name: "TOPSKEEN", src: "/images/partners/topskeen.png", large: true },
 ];
 
 export default async function HomePage({
@@ -48,7 +72,7 @@ export default async function HomePage({
       <section className="flex items-center bg-white lg:min-h-[92svh]">
         <div className="mx-auto grid w-full max-w-[1200px] items-center gap-8 px-4 py-14 md:gap-10 md:px-6 md:py-28 lg:grid-cols-2 lg:gap-6 xl:gap-10">
           <div className="max-w-xl lg:pr-4">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--ulogix-deep)] sm:text-4xl md:text-5xl">
+            <h2 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-[var(--ulogix-deep)] sm:text-2xl md:text-3xl">
               {dict.home.aboutTitle}
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-600 md:mt-8 md:text-lg">
@@ -106,17 +130,19 @@ export default async function HomePage({
         scheduleLabel={dict.home.viewScheduleCta}
       />
 
-      {/* Partners — seamless grayscale marquee */}
+      {/* Partners — grayscale marquee, color on hover */}
       <section className="bg-[var(--ulogix-gray)]">
         <div className="mx-auto max-w-6xl px-4 pt-14 md:px-6 md:pt-20">
           <h2 className="section-title normal-case">{dict.home.partnersTitle}</h2>
         </div>
-        <PartnersMarquee logos={partnerLogos} />
+        <div className="pb-10 md:pb-12">
+          <PartnersMarquee logos={partnerLogos} />
+        </div>
       </section>
 
-      {/* Case studies entry */}
+      {/* Case studies */}
       <section className="bg-[var(--ulogix-gray)] pb-10 md:pb-12">
-        <div className="mx-auto max-w-6xl px-4 pt-14 md:px-6 md:pt-20">
+        <div className="mx-auto max-w-6xl px-4 pt-6 md:px-6 md:pt-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="section-title normal-case">{dict.cases.homeTitle}</h2>
             <TextArrowLink href={localePath(raw, "cases")}>

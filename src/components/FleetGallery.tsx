@@ -5,8 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 
 const SLIDES = [
   { src: "/images/fleet/ship1-v2.jpg", altZh: "自有船队航拍一", altEn: "Fleet aerial view 1" },
-  { src: "/images/fleet/ship2-v2.jpg", altZh: "自有船队港口作业", altEn: "Fleet at port" },
-  { src: "/images/fleet/ship3-v2.jpg", altZh: "自有船队航拍二", altEn: "Fleet aerial view 2" },
+  { src: "/images/fleet/ship2-v3.jpg", altZh: "自有船队港口作业", altEn: "Fleet at port" },
+  { src: "/images/fleet/ship3-v5.jpg", altZh: "散货船港口作业", altEn: "Bulk carrier at port" },
 ] as const;
 
 type Props = {

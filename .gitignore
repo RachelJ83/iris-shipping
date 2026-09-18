@@ -32,6 +32,13 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.admin.example
+
+# live schedule edits on the server (seed lives in src/content/schedule.ts)
+/data/schedule.json
+
+# uncompressed source videos (keep local only)
+/public/videos/_originals/
 
 # vercel
 .vercel

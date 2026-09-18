@@ -54,7 +54,7 @@ export function FaqAccordion({ items, defaultOpenId = null }: Props) {
             </button>
             {open && (
               <div className="border-t border-black/5 bg-[var(--ulogix-gray)]/40 px-5 py-5 md:px-6">
-                <p className="max-w-3xl text-sm font-light leading-relaxed text-gray-600 md:text-base">
+                <p className="max-w-3xl whitespace-pre-line text-sm font-light leading-relaxed text-gray-600 md:text-base">
                   {item.a}
                 </p>
               </div>

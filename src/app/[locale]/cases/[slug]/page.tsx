@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/PageBanner";
 import { casesEn } from "@/content/cases.en";
 import { casesZh } from "@/content/cases.zh";
 import { getDictionary, isLocale, localePath, locales } from "@/lib/i18n";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   const slugs = new Set([
@@ -14,6 +16,24 @@ export function generateStaticParams() {
   return locales.flatMap((locale) =>
     [...slugs].map((slug) => ({ locale, slug })),
   );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale: raw, slug } = await params;
+  if (!isLocale(raw)) return {};
+  const cases = raw === "en" ? casesEn : casesZh;
+  const item = cases.items.find((c) => c.slug === slug);
+  if (!item) return buildPageMetadata(raw, "cases");
+  const suffix = raw === "en" ? "IRIS Shipping" : "艾瑞斯航运";
+  return buildPageMetadata(raw, "cases", {
+    title: `${item.title} | ${suffix}`,
+    description: item.summary || item.title,
+    pathSuffix: item.slug,
+  });
 }
 
 export default async function CaseDetailPage({

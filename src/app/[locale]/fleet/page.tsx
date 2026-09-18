@@ -1,7 +1,19 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FleetGallery } from "@/components/FleetGallery";
 import { PageBanner } from "@/components/PageBanner";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) return {};
+  return buildPageMetadata(raw, "fleet");
+}
 
 export default async function FleetPage({
   params,

@@ -1,9 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AboutHeroCarousel } from "@/components/AboutHeroCarousel";
 import { PageBanner } from "@/components/PageBanner";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n";
+import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) return {};
+  return buildPageMetadata(raw, "about");
+}
 
 function SectionLabel({
   index,
@@ -13,7 +25,7 @@ function SectionLabel({
   title: string;
 }) {
   return (
-    <p className="text-xs font-semibold tracking-[0.22em] text-[var(--ulogix-red)]">
+    <p className="text-base font-semibold tracking-[0.18em] text-[var(--ulogix-red)] md:text-lg">
       {index} <span className="text-[var(--ulogix-muted)]">/</span> {title}
     </p>
   );
@@ -263,8 +275,11 @@ export default async function AboutPage({
                   {vessel.dwt}
                 </p>
                 <div className="mt-3 h-0.5 w-12 bg-[var(--ulogix-red)]" />
-                <p className="mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--ulogix-muted)]">
+                <p className="mt-4 text-sm font-semibold tracking-wide text-[var(--ulogix-deep)]">
                   {vessel.name}
+                </p>
+                <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--ulogix-muted)]">
+                  {vessel.shipClass}
                 </p>
               </div>
             ))}

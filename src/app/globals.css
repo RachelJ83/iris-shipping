@@ -32,6 +32,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  --font-counter: var(--font-condensed);
 }
 
 body {
@@ -41,8 +42,16 @@ body {
   overflow-x: clip;
 }
 
-::selection {
-  background: color-mix(in oklab, var(--ulogix-red) 35%, white);
+.public-site {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.public-site input,
+.public-site textarea,
+.public-site select {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 .section-pad {
@@ -162,7 +171,7 @@ body {
 }
 
 .partner-marquee__track {
-  animation: partner-marquee-scroll 28s linear infinite;
+  animation: partner-marquee-scroll 80s linear infinite;
 }
 
 .partner-marquee:hover .partner-marquee__track {
@@ -351,8 +360,9 @@ body {
   }
 }
 
-/* Header “获取报价”: icon → circle, label → red (ULogix .request:hover) */
+/* Header “获取报价”: full red bar; hover inverts like hero CTA */
 .header-quote:hover {
+  background: #fff;
   color: var(--ulogix-red);
 }
 

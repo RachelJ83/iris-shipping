@@ -98,6 +98,7 @@ export function HeroSlider({ locale, dict }: Props) {
         {slides.map((slide, i) => {
           const active = i === index;
           const keepZoom = zooming.has(i);
+          if (!active && !keepZoom) return null;
           return (
             <div
               key={slide.src}

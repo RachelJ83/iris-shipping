@@ -70,8 +70,8 @@ export function Header({ locale, dict }: Props) {
               <Image
                 src="/images/logo-iris.png"
                 alt={`${dict.brand.nameZh} ${dict.brand.nameEn}`}
-                width={132}
-                height={132}
+                width={912}
+                height={1288}
                 className="h-8 w-auto shrink-0 sm:h-10 md:h-11"
                 priority
               />
@@ -94,7 +94,7 @@ export function Header({ locale, dict }: Props) {
                   <Link
                     key={item.href || "home"}
                     href={href}
-                    className={`px-3 py-1 text-[15px] font-medium tracking-wide transition ${
+                    className={`px-3 py-1 text-[15px] font-medium uppercase tracking-wide transition ${
                       active
                         ? "text-[var(--ulogix-red)]"
                         : "text-white hover:text-[var(--ulogix-red)]"
@@ -111,20 +111,20 @@ export function Header({ locale, dict }: Props) {
             <LanguageSwitch locale={locale} tone="dark" />
             <Link
               href={localePath(locale, "quote")}
-              className="header-quote group inline-flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.06em] text-white transition-colors duration-200"
+              className="header-quote group inline-flex items-center bg-[var(--ulogix-red)] text-[13px] font-bold uppercase tracking-[0.06em] text-white transition-colors duration-200"
             >
-              <span className="header-quote-icon flex h-9 w-9 items-center justify-center bg-[var(--ulogix-red)] transition-[border-radius] duration-200 ease-out sm:h-10 sm:w-10">
+              <span className="header-quote-icon flex h-9 w-9 items-center justify-center transition-[border-radius] duration-200 ease-out sm:h-10 sm:w-10">
                 <svg
                   width="16"
                   height="12"
                   viewBox="0 0 16 12"
-                  fill="#fff"
+                  fill="currentColor"
                   aria-hidden
                 >
                   <path d="M15.5 0H.5C.36 0 .24.05.14.16A.5.5 0 0 0 0 .5v11c0 .14.05.26.14.36.1.1.22.14.36.14h15c.14 0 .25-.05.34-.14.1-.1.16-.22.16-.36V.5a.5.5 0 0 0-.16-.34A.5.5 0 0 0 15.5 0Zm-1.22 2.42-6 4a.6.6 0 0 1-.56 0l-6-4a.5.5 0 1 1 .56-.84L8 5.4l5.72-3.82a.5.5 0 1 1 .56.84Z" />
                 </svg>
               </span>
-              <span className="hidden sm:inline">{dict.cta.quote}</span>
+              <span className="hidden pr-3.5 sm:inline">{dict.cta.quote}</span>
             </Link>
           </div>
         </div>
@@ -140,7 +140,7 @@ export function Header({ locale, dict }: Props) {
               <Link
                 key={item.href || "home"}
                 href={href}
-                className={`whitespace-nowrap rounded px-2.5 py-1.5 text-xs font-medium transition ${
+                className={`whitespace-nowrap rounded px-2.5 py-1.5 text-xs font-medium uppercase transition ${
                   active
                     ? "bg-white/10 text-[var(--ulogix-red)]"
                     : "text-white/95"

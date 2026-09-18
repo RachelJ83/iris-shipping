@@ -1,10 +1,10 @@
 import type { CasesSection } from "./types";
 
 export const casesEn: CasesSection = {
-  title: "Case Studies",
+  title: "Case Display",
   subtitle:
     "Selected shipments across our core lanes and project cargo operations.",
-  homeTitle: "Latest news",
+  homeTitle: "CASE DISPLAY",
   labels: {
     date: "Date",
     route: "POL / POD",
@@ -13,7 +13,7 @@ export const casesEn: CasesSection = {
   items: [
     {
       slug: "case-1-tianjin-callao",
-      title: "Mixer trucks to Callao",
+      title: "Mixer Trucks To Callao",
       image: "/images/case1.jpg",
       date: "2023.08.27",
       route: "Tianjin → Callao, Peru",
@@ -23,7 +23,7 @@ export const casesEn: CasesSection = {
     },
     {
       slug: "case-2-shanghai-santos-gantry",
-      title: "Container gantry crane to Santos",
+      title: "Gantry Crane To Santos",
       image: "/images/case2.jpg",
       date: "2024.03.16",
       route: "Shanghai → Santos, Brazil",
@@ -33,7 +33,7 @@ export const casesEn: CasesSection = {
     },
     {
       slug: "case-3-taicang-antofagasta-wind",
-      title: "Wind equipment to Antofagasta",
+      title: "Wind Power Equipment To Antofagasta",
       image: "/images/case3.jpg",
       date: "2024.05.21",
       route: "Taicang → Antofagasta, Chile",
@@ -43,7 +43,7 @@ export const casesEn: CasesSection = {
     },
     {
       slug: "case-4-tianjin-buenaventura-coils",
-      title: "Cold coils to Buenaventura",
+      title: "Cold Coils To Buenaventura",
       image: "/images/case4.jpg",
       date: "2023.12.05",
       route: "Tianjin → Buenaventura, Colombia",
@@ -53,7 +53,7 @@ export const casesEn: CasesSection = {
     },
     {
       slug: "case-5-tianjin-manzanillo-buses",
-      title: "Buses to Manzanillo",
+      title: "Buses To Manzanillo",
       image: "/images/case5.jpg",
       date: "2025.04.28",
       route: "Tianjin → Manzanillo",
@@ -63,7 +63,7 @@ export const casesEn: CasesSection = {
     },
     {
       slug: "case-6-zhangjiagang-lazaro-tower",
-      title: "Distillation tower to Lázaro Cárdenas",
+      title: "Distillation Tower To Lázaro Cárdenas",
       image: "/images/case6.jpg",
       date: "2024.06.23",
       route: "Zhangjiagang → Lázaro Cárdenas, Mexico",
@@ -73,7 +73,7 @@ export const casesEn: CasesSection = {
     },
     {
       slug: "case-7-tianjin-guayaquil-fertilizer",
-      title: "Fertilizer to Guayaquil",
+      title: "Fertilizer To Guayaquil",
       image: "/images/case7.jpg",
       date: "2023.08.25",
       route: "Tianjin → Guayaquil, Ecuador",
@@ -83,7 +83,7 @@ export const casesEn: CasesSection = {
     },
     {
       slug: "case-8-tianjin-callao-railcars",
-      title: "Rail cars to Callao",
+      title: "Locomotives Carriages To Callao",
       image: "/images/case8.jpg",
       date: "2025.04.12",
       route: "Tianjin → Callao, Peru",

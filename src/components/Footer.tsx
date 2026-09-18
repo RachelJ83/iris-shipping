@@ -49,10 +49,24 @@ export function Footer({ locale, dict }: Props) {
     <footer className="mt-auto bg-[var(--ulogix-deep)] text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.1fr_1.6fr] md:px-6">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase tracking-wide">
-            {dict.brand.nameEn}
-          </p>
-          <p className="mt-1 text-sm text-white/70">{dict.brand.nameZh}</p>
+          <Link
+            href={localePath(locale)}
+            className="flex min-w-0 shrink items-end gap-1 sm:gap-1.5"
+          >
+            <Image
+              src="/images/logo-iris.png"
+              alt={`${dict.brand.nameZh} ${dict.brand.nameEn}`}
+              width={912}
+              height={1288}
+              className="h-8 w-auto shrink-0 sm:h-10 md:h-11"
+            />
+            <span className="inline-flex min-w-0 flex-col items-stretch leading-none">
+              <span className="whitespace-nowrap text-[11px] font-semibold text-white sm:text-sm md:text-[15px]">
+                {dict.brand.nameZh}
+              </span>
+              <span className="header-brand-en">{dict.brand.nameEn}</span>
+            </span>
+          </Link>
           <ul className="mt-6 space-y-2.5 text-sm text-white/75">
             <li>{dict.contact.address}</li>
             <li className="flex items-start gap-2">
@@ -116,7 +130,7 @@ export function Footer({ locale, dict }: Props) {
                   {dict.contact.phone}
                 </a>
               </p>
-              <p className="min-w-0 break-all">
+              <p className="whitespace-nowrap">
                 {dict.contact.emailLabel}：
                 <a href={emailHref} className="hover:text-white">
                   {dict.contact.email}
@@ -124,7 +138,7 @@ export function Footer({ locale, dict }: Props) {
               </p>
               {locale === "zh" ? (
                 <div>
-                  <p>{dict.contact.wechatLabel}：</p>
+                  <p>{dict.contact.wechat}</p>
                   <Image
                     src="/images/wechat-qr.jpg"
                     alt={dict.contact.info.wechatQrAlt}
@@ -139,7 +153,19 @@ export function Footer({ locale, dict }: Props) {
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-white/50">
-        {dict.footer.rights}
+        <p>{dict.footer.rights}</p>
+        {dict.footer.icpBeian ? (
+          <p className="mt-1.5">
+            <a
+              href="https://beian.miit.gov.cn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white/80"
+            >
+              {dict.footer.icpBeian}
+            </a>
+          </p>
+        ) : null}
       </div>
     </footer>
   );

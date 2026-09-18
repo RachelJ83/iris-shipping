@@ -5,6 +5,7 @@ import Image from "next/image";
 type Logo = {
   name: string;
   src: string;
+  large?: boolean;
 };
 
 type Props = {
@@ -22,14 +23,20 @@ export function PartnersMarquee({ logos }: Props) {
         {track.map((logo, index) => (
           <div
             key={`${logo.name}-${index}`}
-            className="flex h-14 w-[160px] shrink-0 items-center justify-center md:h-16 md:w-[180px]"
+            className={`flex shrink-0 items-center justify-center ${
+              logo.large
+                ? "h-[4.5rem] w-[200px] md:h-20 md:w-[230px]"
+                : "h-14 w-[160px] md:h-16 md:w-[180px]"
+            }`}
           >
             <Image
               src={logo.src}
               alt={logo.name}
-              width={220}
-              height={72}
-              className="h-10 w-auto max-w-full object-contain opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-12"
+              width={280}
+              height={96}
+              className={`w-auto max-w-full object-contain opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 ${
+                logo.large ? "h-14 md:h-[4.25rem]" : "h-10 md:h-12"
+              }`}
             />
           </div>
         ))}

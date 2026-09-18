@@ -1,6 +1,11 @@
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -19,7 +24,9 @@ export default async function LocaleLayout({
   const dict = getDictionary(raw);
 
   return (
-    <div className="flex min-h-full flex-col">
+    <div className="public-site flex min-h-full flex-col" lang={raw === "en" ? "en" : "zh-CN"}>
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
       <Header locale={raw} dict={dict} />
       <main className="flex-1">{children}</main>
       <Footer locale={raw} dict={dict} />

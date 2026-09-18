@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import {
-  Big_Shoulders,
-  Noto_Sans_SC,
-  Oswald,
-  Roboto_Condensed,
-} from "next/font/google";
+import { Noto_Sans_SC, Oswald, Roboto_Condensed } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const body = Noto_Sans_SC({
@@ -25,18 +21,22 @@ const display = Oswald({
   weight: ["500", "600", "700"],
 });
 
-/** ULogix counter font (formerly Big Shoulders Text → Big Shoulders) */
-const counter = Big_Shoulders({
-  variable: "--font-counter",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  adjustFontFallback: false,
-});
-
 export const metadata: Metadata = {
-  title: "IRIS SHIPPING | 艾瑞斯航运",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "IRIS SHIPPING | 艾瑞斯航运",
+    template: "%s",
+  },
   description:
-    "Breakbulk shipping, project logistics and bulk chartering — IRIS SHIPPING.",
+    "IRIS Shipping — breakbulk, Ro-Ro and project logistics from China to South America, Africa and Southeast Asia.",
+  applicationName: "IRIS Shipping",
+  authors: [{ name: "IRIS Shipping" }],
+  creator: "IRIS Shipping",
+  publisher: "深圳艾瑞斯工程物流有限公司",
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -47,7 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh"
-      className={`${body.variable} ${condensed.variable} ${display.variable} ${counter.variable} h-full`}
+      className={`${body.variable} ${condensed.variable} ${display.variable} h-full`}
     >
       <body className="min-h-full antialiased">{children}</body>
     </html>

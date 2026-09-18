@@ -20,27 +20,31 @@ type Props = {
 function AnimatedStat({ value, suffix, label }: StatItem) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.45 });
+  const decimals = Number.isInteger(value) ? 0 : 1;
   const [n, setN] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
     const duration = 1500;
     const start = performance.now();
+    const factor = 10 ** decimals;
     let raf = 0;
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
       const eased = 1 - (1 - p) ** 3;
-      setN(Math.round(value * eased));
+      setN(Math.round(value * eased * factor) / factor);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, value]);
+  }, [inView, value, decimals]);
 
   return (
     <div ref={ref} className="box-counter min-w-0 flex-1 text-center sm:min-w-[140px]">
       <div className="box-counter-main flex items-end justify-center font-[family-name:var(--font-counter)] font-bold leading-none text-[var(--ulogix-red)]">
-        <span className="text-[44px] sm:text-[52px] md:text-[70px] xl:text-[78px]">{n}</span>
+        <span className="text-[44px] sm:text-[52px] md:text-[70px] xl:text-[78px]">
+          {decimals ? n.toFixed(decimals) : n}
+        </span>
         <span className="counter-postfix mb-1 ml-1 text-[22px] sm:text-[26px] md:text-[34px] xl:text-[39px]">
           {suffix}
         </span>
@@ -90,7 +94,7 @@ function IntroVideo({
           controls={showControls}
           controlsList="nodownload noplaybackrate"
           playsInline
-          preload="metadata"
+          preload="none"
           poster={posterSrc}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
@@ -138,11 +142,11 @@ export function OpportunityBand({
         16/10 aspect → half height = 31.25% of video width.
       */}
       <div className="bg-[var(--ulogix-deep)] pt-16 text-center md:pt-20">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <h2 className="mx-auto max-w-3xl font-[family-name:var(--font-display)] text-2xl font-bold uppercase leading-snug text-white md:text-4xl">
+        <div className="mx-auto w-full px-4 md:px-8">
+          <h2 className="mx-auto max-w-5xl text-center font-[family-name:var(--font-display)] text-[15px] font-bold uppercase leading-tight text-white sm:text-xl md:text-3xl lg:text-[2.35rem]">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-white/75 md:text-lg">
             {body}
           </p>
         </div>

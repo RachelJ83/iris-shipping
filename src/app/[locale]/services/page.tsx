@@ -1,7 +1,19 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MediaFrame } from "@/components/MediaFrame";
 import { PageBanner } from "@/components/PageBanner";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) return {};
+  return buildPageMetadata(raw, "services");
+}
 
 export default async function ServicesPage({
   params,
@@ -30,7 +42,7 @@ export default async function ServicesPage({
               className="scroll-mt-28 grid items-center gap-8 md:grid-cols-2"
             >
               <div className={reverse ? "md:order-2" : undefined}>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--iris-orange)]">
+                <p className="text-base font-semibold tracking-[0.18em] text-[var(--ulogix-red)] md:text-lg">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--iris-ink)] md:text-3xl">

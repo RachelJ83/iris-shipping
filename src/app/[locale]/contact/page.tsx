@@ -1,8 +1,20 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactInquiryForm } from "@/components/ContactInquiryForm";
 import { PageBanner } from "@/components/PageBanner";
 import { getDictionary, isLocale } from "@/lib/i18n";
+import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) return {};
+  return buildPageMetadata(raw, "contact");
+}
 
 export default async function ContactPage({
   params,
@@ -57,7 +69,7 @@ export default async function ContactPage({
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ulogix-red)]">
                     {c.emailLabel}
                   </p>
-                  <p className="mt-2 text-base font-medium text-white">
+                  <p className="mt-2 whitespace-nowrap text-base font-medium text-white">
                     <a href={`mailto:${c.email}`} className="hover:underline">
                       {c.email}
                     </a>
@@ -91,12 +103,16 @@ export default async function ContactPage({
             </div>
 
             <div className="rounded-lg border border-black/5 bg-white p-5 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--iris-steel)]">
-                {c.wechatLabel}
-              </p>
-              <p className="mt-1 text-sm font-medium text-[var(--ulogix-deep)]">
-                {c.info.wechatScanHint}
-              </p>
+              {c.wechatLabel ? (
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--iris-steel)]">
+                  {c.wechatLabel}
+                </p>
+              ) : null}
+              {c.info.wechatScanHint ? (
+                <p className="text-sm font-medium text-[var(--ulogix-deep)]">
+                  {c.info.wechatScanHint}
+                </p>
+              ) : null}
               <Image
                 src="/images/wechat-qr.jpg"
                 alt={c.info.wechatQrAlt}
